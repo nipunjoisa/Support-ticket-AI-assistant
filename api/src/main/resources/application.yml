@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: ticket-api
+  datasource:
+    url: ${ORACLE_JDBC_URL:jdbc:oracle:thin:@//localhost:1521/FREEPDB1}
+    username: ${ORACLE_USER:tickets}
+    password: ${ORACLE_PASSWORD:tickets}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 10000
+  mvc:
+    problemdetails:
+      enabled: true
+
+assistant:
+  ml-base-url: ${ML_BASE_URL:http://localhost:8000}
+  ml-timeout: 15s
+  top-k: 5
+  # Cosine distance cut-off for "similar". MiniLM: same issue ~0.1-0.4, unrelated > 0.6.
+  max-distance: ${MAX_DISTANCE:0.5}
+  llm:
+    provider: ${LLM_PROVIDER:ollama}            # ollama | anthropic | none
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      model: "${OLLAMA_MODEL:gpt-oss:20b}"
+      timeout: ${OLLAMA_TIMEOUT:180s}          # covers the first, cold model load
+      think: ${OLLAMA_THINK:low}               # gpt-oss reasoning effort; empty for models without it
+      num-ctx: 8192
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:}
+      model: ${ANTHROPIC_MODEL:claude-opus-5-5}
+      max-tokens: 16000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

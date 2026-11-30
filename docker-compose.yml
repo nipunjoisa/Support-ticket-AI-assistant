@@ -1,0 +1,73 @@
+services:
+  oracle:
+    # Oracle Database 23ai Free, community image with ARM64 (Apple Silicon) support
+    # and APP_USER / init-script conveniences.
+    image: gvenzl/oracle-free:23-slim
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_ADMIN_PASSWORD:-change-me-admin}
+      APP_USER: tickets
+      APP_USER_PASSWORD: ${ORACLE_APP_PASSWORD:-tickets}
+    ports:
+      - "1521:1521"
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+      - ./db/init:/container-entrypoint-initdb.d:ro
+      - ./db/sql:/opt/ticket-sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  ml:
+    build:
+      context: .
+      dockerfile: ml-service/Dockerfile
+    image: ticket-ml:latest
+    ports:
+      - "8001:8000"   # host 8001 -> container 8000 (only needed for poking at it directly)
+
+  # One-shot: embeds data/tickets.csv and loads it as solved history. Skips if already loaded.
+  seed:
+    build:
+      context: .
+      dockerfile: ml-service/Dockerfile
+    image: ticket-ml:latest
+    command: ["python", "seed.py", "--data", "data/tickets.csv"]
+    environment:
+      ORACLE_DSN: oracle:1521/FREEPDB1
+      ORACLE_USER: tickets
+      ORACLE_PASSWORD: ${ORACLE_APP_PASSWORD:-tickets}
+    depends_on:
+      oracle:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build: ./api
+    ports:
+      - "8080:8080"
+    environment:
+      ORACLE_JDBC_URL: jdbc:oracle:thin:@//oracle:1521/FREEPDB1
+      ORACLE_USER: tickets
+      ORACLE_PASSWORD: ${ORACLE_APP_PASSWORD:-tickets}
+      ML_BASE_URL: http://ml:8000
+      # Ollama runs natively on the Mac (Metal GPU), not in Docker; the container reaches it here.
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-gpt-oss:20b}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-5}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # needed on Linux; Docker Desktop provides it already
+    depends_on:
+      oracle:
+        condition: service_healthy
+      ml:
+        condition: service_healthy
+      seed:
+        condition: service_completed_successfully
+
+volumes:
+  oracle-data:

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support ticket assistant</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #fff; --text: #1d2330; --muted: #667085; --line: #e4e7ec;
+    --accent: #2f5bea; --accent-soft: #eef2fe; --ok: #127a4b; --ok-soft: #e7f6ee;
+    --warn: #9a5b00; --warn-soft: #fff4e0; --bad: #b42318; --bad-soft: #fdecea;
+    --radius: 10px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; }
+  header { display: flex; align-items: baseline; gap: 12px; padding: 14px 24px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 17px; margin: 0; }
+  header span { color: var(--muted); }
+  main { display: grid; grid-template-columns: 380px 1fr; gap: 20px; padding: 20px 24px; max-width: 1400px; margin: 0 auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 12px; }
+  label { display: block; font-weight: 600; margin: 10px 0 4px; font-size: 13px; }
+  input, textarea, select { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: inherit; }
+  textarea { resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  button { font: inherit; font-weight: 600; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:disabled { opacity: .55; cursor: progress; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .spacer { flex: 1; }
+  .muted { color: var(--muted); }
+  .error { color: var(--bad); background: var(--bad-soft); padding: 8px 10px; border-radius: 8px; margin-top: 10px; }
+  .queue { list-style: none; margin: 0; padding: 0; }
+  .queue li { padding: 10px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+  .queue li:hover { background: var(--bg); }
+  .queue li.active { background: var(--accent-soft); border-color: #c9d6fb; }
+  .queue .subject { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; letter-spacing: .02em; }
+  .p-CRITICAL { background: var(--bad-soft); color: var(--bad); }
+  .p-HIGH { background: var(--warn-soft); color: var(--warn); }
+  .p-MEDIUM { background: var(--accent-soft); color: var(--accent); }
+  .p-LOW { background: #f0f1f3; color: var(--muted); }
+  .s-NEW { background: #f0f1f3; color: var(--muted); }
+  .s-DRAFTED { background: var(--accent-soft); color: var(--accent); }
+  .s-SOLVED { background: var(--ok-soft); color: var(--ok); }
+  .ticket-title { font-size: 19px; margin: 0 0 6px; }
+  .body-text { white-space: pre-wrap; background: var(--bg); border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
+  .notice { padding: 8px 12px; border-radius: 8px; margin-bottom: 10px; }
+  .notice.warn { background: var(--warn-soft); color: var(--warn); }
+  .notice.ok { background: var(--ok-soft); color: var(--ok); }
+  .cite { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+  .cite summary { cursor: pointer; font-weight: 600; }
+  .cite .resolution { white-space: pre-wrap; margin-top: 8px; }
+  .sim { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 400; }
+  .timeline { list-style: none; padding: 0; margin: 0; }
+  .timeline li { padding: 6px 0 6px 16px; border-left: 2px solid var(--line); position: relative; }
+  .timeline li::before { content: ""; position: absolute; left: -5px; top: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .empty { text-align: center; color: var(--muted); padding: 60px 20px; }
+  .ref { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Support ticket assistant</h1>
+  <span>Priority prediction · similar solved tickets · drafted replies for review</span>
+</header>
+
+<main>
+  <section>
+    <div class="card">
+      <h2>New ticket</h2>
+      <form id="new-ticket">
+        <label for="subject">Subject</label>
+        <input id="subject" name="subject" maxlength="200" required placeholder="Invoice approval fails after go-live">
+        <label for="customer">Customer</label>
+        <input id="customer" name="customer" maxlength="100" placeholder="Acme Corp">
+        <label for="body">Description</label>
+        <textarea id="body" name="body" rows="5" maxlength="10000" required
+                  placeholder="Since go-live, invoices never reach the approver. The whole finance team is blocked."></textarea>
+        <div class="row" style="margin-top:12px">
+          <span class="spacer"></span>
+          <button class="primary" type="submit" id="submit-btn">Submit ticket</button>
+        </div>
+        <div id="form-error" class="error" hidden></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="row" style="margin-bottom:8px">
+        <h2 style="margin:0">Queue</h2><span class="spacer"></span>
+        <select id="status-filter" style="width:auto">
+          <option value="">All</option><option>NEW</option><option>DRAFTED</option><option>SOLVED</option>
+        </select>
+      </div>
+      <ul class="queue" id="queue"></ul>
+    </div>
+  </section>
+
+  <section id="detail"><div class="card empty">Submit a ticket or pick one from the queue.</div></section>
+</main>
+
+<script>
+const $ = (sel) => document.querySelector(sel);
+let currentId = null;
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function when(iso) { return iso ? new Date(iso).toLocaleString() : ""; }
+function pct(x) { return Math.round(x * 100) + "%"; }
+
+async function api(path, options = {}) {
+  const res = await fetch(path, { headers: { "Content-Type": "application/json" }, ...options });
+  const data = res.headers.get("content-type")?.includes("json") ? await res.json() : null;
+  if (!res.ok) {
+    const fields = data?.errors ? ": " + Object.entries(data.errors).map(([k, v]) => `${k} ${v}`).join(", ") : "";
+    throw new Error((data?.detail || data?.title || res.statusText) + fields);
+  }
+  return data;
+}
+
+async function loadQueue() {
+  const status = $("#status-filter").value;
+  const items = await api("/tickets" + (status ? "?status=" + status : ""));
+  $("#queue").innerHTML = items.length ? items.map(t => `
+    <li data-id="${t.id}" class="${t.id === currentId ? "active" : ""}">
+      <div class="subject">#${t.id} ${esc(t.subject)}</div>
+      <div class="row"><span class="pill p-${t.priority}">${t.priority}</span>
+        <span class="pill s-${t.status}">${t.status}</span>
+        <span class="muted">${esc(t.customer || "")}</span></div>
+    </li>`).join("") : `<li class="muted">No tickets yet.</li>`;
+}
+
+function linkCitations(text) {
+  return esc(text).replace(/\[#(\d+)\]/g, '<span class="ref">[#$1]</span>');
+}
+
+function citationCard(s, open) {
+  return `<details class="cite" ${open ? "open" : ""}>
+    <summary>#${s.id} ${esc(s.subject)} <span class="sim">· ${pct(s.similarity)} similar</span></summary>
+    <div class="muted" style="margin-top:6px">${esc(s.problem)}</div>
+    <div class="resolution"><strong>Resolution:</strong> ${esc(s.resolution)}</div>
+  </details>`;
+}
+
+function sourceNotice(draft) {
+  if (draft.source === "no-match")
+    return `<div class="notice warn">No solved ticket was close enough to cite, so this is a holding reply. Investigate before sending.</div>`;
+  if (!draft.answerable)
+    return `<div class="notice warn">The model judged the similar tickets do not answer this one. Check before sending.</div>`;
+  const by = draft.source === "template" ? "template (no LLM configured or LLM unavailable)" : esc(draft.source);
+  return `<div class="notice ok">Grounded in ${draft.citedTicketIds.length} solved ticket(s). Drafted by ${by}.</div>`;
+}
+
+function render(d) {
+  const t = d.ticket;
+  currentId = t.id;
+  const conf = t.priorityConfidence != null ? ` <span class="muted">(${pct(t.priorityConfidence)} confident)</span>` : "";
+  let replySection;
+  if (t.status === "SOLVED" && t.resolution) {
+    replySection = `<div class="card"><h2>Approved reply</h2>
+      <div class="notice ok">Approved by ${esc(t.resolution.resolvedBy)} on ${when(t.resolution.resolvedAt)}</div>
+      <div class="body-text">${linkCitations(t.resolution.text)}</div></div>`;
+  } else if (t.draft) {
+    replySection = `<div class="card"><h2>Suggested reply</h2>
+      ${sourceNotice(t.draft)}
+      <textarea id="reply" rows="12">${esc(t.draft.reply)}</textarea>
+      <div class="row" style="margin-top:10px">
+        <input id="approver" placeholder="Your name" style="max-width:220px" value="${esc(localStorage.getItem("approver") || "")}">
+        <span class="spacer"></span>
+        <button id="regen-btn" type="button">Regenerate</button>
+        <button id="approve-btn" class="primary" type="button">Approve &amp; send</button>
+      </div>
+      <div id="action-error" class="error" hidden></div></div>`;
+  } else {
+    replySection = `<div class="card"><h2>Suggested reply</h2><p class="muted">No draft yet.</p>
+      <button id="regen-btn" type="button">Generate draft</button><div id="action-error" class="error" hidden></div></div>`;
+  }
+
+  const citedIds = new Set(d.citations.map(c => c.id));
+  const others = d.similarTickets.filter(s => !citedIds.has(s.id));
+
+  $("#detail").innerHTML = `
+    <div class="card">
+      <div class="row"><span class="pill p-${t.priority}">${t.priority}</span>${conf}
+        <span class="pill s-${t.status}">${t.status}</span><span class="spacer"></span>
+        <span class="muted">#${t.id} · ${esc(t.customer || "no customer")} · ${when(t.createdAt)}</span></div>
+      <h3 class="ticket-title" style="margin-top:10px">${esc(t.subject)}</h3>
+      <div class="body-text">${esc(t.body)}</div>
+    </div>
+    ${replySection}
+    ${d.citations.length ? `<div class="card"><h2>Cited tickets</h2>${d.citations.map(c => citationCard(c, true)).join("")}</div>` : ""}
+    ${others.length ? `<div class="card"><h2>Other similar solved tickets</h2>${others.map(c => citationCard(c, false)).join("")}</div>` : ""}
+    <div class="card"><h2>History</h2><ul class="timeline">${d.audit.map(a => `
+      <li><strong>${a.oldStatus ? esc(a.oldStatus) + " → " : ""}${esc(a.newStatus)}</strong>
+        <span class="muted">by ${esc(a.changedBy)} · ${when(a.changedAt)}</span><br>${esc(a.note || "")}</li>`).join("")}</ul></div>`;
+
+  $("#approve-btn")?.addEventListener("click", approve);
+  $("#regen-btn")?.addEventListener("click", regenerate);
+  document.querySelectorAll("#queue li").forEach(li => li.classList.toggle("active", Number(li.dataset.id) === currentId));
+}
+
+function showError(el, err) { el.textContent = err.message; el.hidden = false; }
+
+async function withBusy(btn, label, fn) {
+  const original = btn.textContent;
+  btn.disabled = true; btn.textContent = label;
+  try { await fn(); } finally { btn.disabled = false; btn.textContent = original; }
+}
+
+async function open(id) {
+  try { render(await api("/tickets/" + id)); }
+  catch (e) { $("#detail").innerHTML = `<div class="card error">${esc(e.message)}</div>`; }
+}
+
+async function approve() {
+  const approvedBy = $("#approver").value.trim();
+  const reply = $("#reply").value.trim();
+  if (!approvedBy) { showError($("#action-error"), new Error("Enter your name to approve.")); return; }
+  localStorage.setItem("approver", approvedBy);
+  await withBusy($("#approve-btn"), "Approving…", async () => {
+    try {
+      render(await api(`/tickets/${currentId}/approve`, { method: "POST", body: JSON.stringify({ reply, approvedBy }) }));
+      loadQueue();
+    } catch (e) { showError($("#action-error"), e); }
+  });
+}
+
+async function regenerate() {
+  await withBusy($("#regen-btn"), "Drafting…", async () => {
+    try { render(await api(`/tickets/${currentId}/draft`, { method: "POST" })); loadQueue(); }
+    catch (e) { showError($("#action-error"), e); }
+  });
+}
+
+$("#new-ticket").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const form = new FormData(ev.target);
+  $("#form-error").hidden = true;
+  await withBusy($("#submit-btn"), "Analysing…", async () => {
+    try {
+      const d = await api("/tickets", { method: "POST", body: JSON.stringify(Object.fromEntries(form)) });
+      ev.target.reset();
+      render(d);
+      loadQueue();
+    } catch (e) { showError($("#form-error"), e); }
+  });
+});
+
+$("#queue").addEventListener("click", (ev) => {
+  const li = ev.target.closest("li[data-id]");
+  if (li) open(Number(li.dataset.id));
+});
+$("#status-filter").addEventListener("change", loadQueue);
+
+loadQueue().catch(e => { $("#queue").innerHTML = `<li class="error">${esc(e.message)}</li>`; });
+</script>
+</body>
+</html>

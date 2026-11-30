@@ -1,0 +1,1722 @@
+[
+  {
+    "id": "D01",
+    "type": "direct",
+    "priority": "HIGH",
+    "expected_fix": "cost-centre hierarchy",
+    "subject": "Invoice approvals broken since go-live",
+    "body": "Since we went live last week no invoice over the threshold reaches an approver. The workflow log says no approver found for the rule.",
+    "retrieved": [
+      {
+        "id": 1426,
+        "subject": "Invoice approval fails after go-live",
+        "problem": "Since go-live, invoices above $25,000 never reach the approver. The workflow log shows 'No approver found for rule PO-STD'. We have no workaround and deadlines are this week.",
+        "resolution": "The approval rule referenced a cost-centre hierarchy that was not migrated at go-live. We re-ran the hierarchy sync job, re-assigned the approver group on rule AP-INV-01, and resubmitted the stuck invoices with the 'Retry workflow' action. New invoices now route correctly.",
+        "distance": 0.0973
+      },
+      {
+        "id": 928,
+        "subject": "Invoice approval fails after go-live",
+        "problem": "Since go-live, invoices above $25,000 never reach the approver. The workflow log shows 'No approver found for rule PO-STD'. We have no workaround and deadlines are this week.",
+        "resolution": "The approval rule referenced a cost-centre hierarchy that was not migrated at go-live. We re-ran the hierarchy sync job, re-assigned the approver group on rule AP-INV-01, and resubmitted the stuck invoices with the 'Retry workflow' action. New invoices now route correctly.",
+        "distance": 0.0973
+      },
+      {
+        "id": 104,
+        "subject": "Invoice approval fails after go-live",
+        "problem": "Since go-live, invoices above $5,000 never reach the approver. The workflow log shows 'No approver found for rule PO-STD'. Nice to have for next quarter.",
+        "resolution": "The approval rule referenced a cost-centre hierarchy that was not migrated at go-live. We re-ran the hierarchy sync job, re-assigned the approver group on rule INV-OVER-10K, and resubmitted the stuck invoices with the 'Retry workflow' action. New invoices now route correctly.",
+        "distance": 0.0991
+      },
+      {
+        "id": 1394,
+        "subject": "Invoice approval fails after go-live",
+        "problem": "Since go-live, invoices above $10,000 never reach the approver. The workflow log shows 'No approver found for rule PO-STD'. Please look at this when possible.",
+        "resolution": "The approval rule referenced a cost-centre hierarchy that was not migrated at go-live. We re-ran the hierarchy sync job, re-assigned the approver group on rule AP-INV-01, and resubmitted the stuck invoices with the 'Retry workflow' action. New invoices now route correctly.",
+        "distance": 0.1081
+      },
+      {
+        "id": 618,
+        "subject": "Invoice approval fails after go-live",
+        "problem": "Since go-live, invoices above $50,000 never reach the approver. The workflow log shows 'No approver found for rule INV-OVER-10K'. A few users are affected.",
+        "resolution": "The approval rule referenced a cost-centre hierarchy that was not migrated at go-live. We re-ran the hierarchy sync job, re-assigned the approver group on rule INV-OVER-10K, and resubmitted the stuck invoices with the 'Retry workflow' action. New invoices now route correctly.",
+        "distance": 0.1096
+      }
+    ]
+  },
+  {
+    "id": "D02",
+    "type": "direct",
+    "priority": "CRITICAL",
+    "expected_fix": "identity provider certificate",
+    "subject": "SSO login fails with signature error",
+    "body": "Since this morning all users get 'SAML response signature invalid' when signing in. IT renewed the IdP certificate yesterday.",
+    "retrieved": [
+      {
+        "id": 1377,
+        "subject": "Users cannot log in after SSO change",
+        "problem": "Login fails with 'SAML response signature invalid' (ERR-4012). This started after IT renewed the IdP certificate. It happens intermittently.",
+        "resolution": "The identity provider certificate had been renewed but the new signing certificate was not uploaded to the application. We uploaded the new certificate in Security > SSO, cleared the metadata cache and confirmed login works for test users.",
+        "distance": 0.0933
+      },
+      {
+        "id": 1080,
+        "subject": "Users cannot log in after SSO change",
+        "problem": "Login fails with 'SAML response signature invalid' (ERR-4012). This started after IT renewed the IdP certificate. Several departments are impacted.",
+        "resolution": "The identity provider certificate had been renewed but the new signing certificate was not uploaded to the application. We uploaded the new certificate in Security > SSO, cleared the metadata cache and confirmed login works for test users.",
+        "distance": 0.1039
+      },
+      {
+        "id": 965,
+        "subject": "Users cannot log in after SSO change",
+        "problem": "Login fails with 'SAML response signature invalid' (HTTP 401). This started after IT renewed the IdP certificate. Nice to have for next quarter.",
+        "resolution": "The identity provider certificate had been renewed but the new signing certificate was not uploaded to the application. We uploaded the new certificate in Security > SSO, cleared the metadata cache and confirmed login works for test users.",
+        "distance": 0.1078
+      },
+      {
+        "id": 1205,
+        "subject": "SSO login loop",
+        "problem": "Login fails with 'SAML response signature invalid' (HTTP 500). This started after IT renewed the IdP certificate. Several departments are impacted.",
+        "resolution": "The identity provider certificate had been renewed but the new signing certificate was not uploaded to the application. We uploaded the new certificate in Security > SSO, cleared the metadata cache and confirmed login works for test users.",
+        "distance": 0.1079
+      },
+      {
+        "id": 164,
+        "subject": "Users cannot log in after SSO change",
+        "problem": "Login fails with 'SAML response signature invalid' (timeout after 60s). This started after IT renewed the IdP certificate. Just a question when you have time.",
+        "resolution": "The identity provider certificate had been renewed but the new signing certificate was not uploaded to the application. We uploaded the new certificate in Security > SSO, cleared the metadata cache and confirmed login works for test users.",
+        "distance": 0.1085
+      }
+    ]
+  },
+  {
+    "id": "D03",
+    "type": "direct",
+    "priority": "CRITICAL",
+    "expected_fix": "ISO 20022",
+    "subject": "Bank rejected our payment file",
+    "body": "The bank rejected last night's payment file and no supplier payments went out. Error mentions an unsupported file format version.",
+    "retrieved": [
+      {
+        "id": 396,
+        "subject": "Payment file rejected by bank",
+        "problem": "The bank rejected our payment file with 'invalid IBAN format' for several vendors. A few users are affected.",
+        "resolution": "The bank switched to the ISO 20022 pain.001.001.09 format and our connector was still sending version 03. We updated the payment-file format in Integration > Bank Connector, re-validated vendor IBANs and re-sent the failed batch.",
+        "distance": 0.2096
+      },
+      {
+        "id": 45,
+        "subject": "Payment file rejected by bank",
+        "problem": "The bank rejected our payment file with 'invalid IBAN format' for several vendors. Cosmetic issue only.",
+        "resolution": "The bank switched to the ISO 20022 pain.001.001.09 format and our connector was still sending version 03. We updated the payment-file format in Integration > Bank Connector, re-validated vendor IBANs and re-sent the failed batch.",
+        "distance": 0.2106
+      },
+      {
+        "id": 1332,
+        "subject": "Payment file rejected by bank",
+        "problem": "The bank rejected our payment file with 'invalid IBAN format' for several vendors. Production is down for all users.",
+        "resolution": "The bank switched to the ISO 20022 pain.001.001.09 format and our connector was still sending version 03. We updated the payment-file format in Integration > Bank Connector, re-validated vendor IBANs and re-sent the failed batch.",
+        "distance": 0.2147
+      },
+      {
+        "id": 138,
+        "subject": "Payment file rejected by bank",
+        "problem": "The bank rejected our payment file with 'invalid IBAN format' for several vendors. All 120 users are affected and business has stopped.",
+        "resolution": "The bank switched to the ISO 20022 pain.001.001.09 format and our connector was still sending version 03. We updated the payment-file format in Integration > Bank Connector, re-validated vendor IBANs and re-sent the failed batch.",
+        "distance": 0.2256
+      },
+      {
+        "id": 847,
+        "subject": "Payment file rejected by bank",
+        "problem": "The bank rejected our payment file with 'invalid IBAN format' for several vendors. All 120 users are affected and business has stopped.",
+        "resolution": "The bank switched to the ISO 20022 pain.001.001.09 format and our connector was still sending version 03. We updated the payment-file format in Integration > Bank Connector, re-validated vendor IBANs and re-sent the failed batch.",
+        "distance": 0.2256
+      }
+    ]
+  },
+  {
+    "id": "D04",
+    "type": "direct",
+    "priority": "MEDIUM",
+    "expected_fix": "External ID",
+    "subject": "Salesforce sync duplicates customers",
+    "body": "Each time the CRM connector runs it creates another copy of customers we already have.",
+    "retrieved": [
+      {
+        "id": 774,
+        "subject": "CRM sync creates duplicate customers",
+        "problem": "We now have duplicate customer records since enabling the CRM connector. Just a question when you have time.",
+        "resolution": "The connector was matching customers on name instead of external ID. We switched the match key to External ID, ran the duplicate-merge utility on affected records and re-ran the sync in preview mode to confirm no new duplicates.",
+        "distance": 0.0739
+      },
+      {
+        "id": 603,
+        "subject": "CRM sync creates duplicate customers",
+        "problem": "We now have duplicate customer records since enabling the CRM connector. Just a question when you have time.",
+        "resolution": "The connector was matching customers on name instead of external ID. We switched the match key to External ID, ran the duplicate-merge utility on affected records and re-ran the sync in preview mode to confirm no new duplicates.",
+        "distance": 0.0739
+      },
+      {
+        "id": 651,
+        "subject": "CRM sync creates duplicate customers",
+        "problem": "We now have duplicate customer records since enabling the CRM connector. Just a question when you have time.",
+        "resolution": "The connector was matching customers on name instead of external ID. We switched the match key to External ID, ran the duplicate-merge utility on affected records and re-ran the sync in preview mode to confirm no new duplicates.",
+        "distance": 0.0739
+      },
+      {
+        "id": 250,
+        "subject": "CRM sync creates duplicate customers",
+        "problem": "We now have duplicate customer records since enabling the CRM connector. There is a manual workaround but it takes time.",
+        "resolution": "The connector was matching customers on name instead of external ID. We switched the match key to External ID, ran the duplicate-merge utility on affected records and re-ran the sync in preview mode to confirm no new duplicates.",
+        "distance": 0.0817
+      },
+      {
+        "id": 214,
+        "subject": "CRM sync creates duplicate customers",
+        "problem": "We now have duplicate customer records since enabling the CRM connector. There is a manual workaround but it takes time.",
+        "resolution": "The connector was matching customers on name instead of external ID. We switched the match key to External ID, ran the duplicate-merge utility on affected records and re-ran the sync in preview mode to confirm no new duplicates.",
+        "distance": 0.0817
+      }
+    ]
+  },
+  {
+    "id": "D05",
+    "type": "direct",
+    "priority": "HIGH",
+    "expected_fix": "missing index",
+    "subject": "Journal posting times out at month end",
+    "body": "Posting journals during close times out after 60 seconds. It started right after the last upgrade.",
+    "retrieved": [
+      {
+        "id": 753,
+        "subject": "Timeouts when posting journals",
+        "problem": "During month-end close, posting journals in General Ledger times out after 60 seconds (ORA-01403). It happens intermittently.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.2108
+      },
+      {
+        "id": 1036,
+        "subject": "Timeouts when posting journals",
+        "problem": "During month-end close, posting journals in General Ledger times out after 60 seconds (WF-ROUTE-404). Not urgent.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.214
+      },
+      {
+        "id": 520,
+        "subject": "Timeouts when posting journals",
+        "problem": "Every page in the application takes several minutes to load since yesterday. A few users are affected.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.2206
+      },
+      {
+        "id": 998,
+        "subject": "Timeouts when posting journals",
+        "problem": "During month-end close, posting journals in Expenses times out after 60 seconds (ERR-4012). Please look at this when possible.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.2287
+      },
+      {
+        "id": 451,
+        "subject": "Timeouts when posting journals",
+        "problem": "During month-end close, posting journals in General Ledger times out after 60 seconds (ORA-01403). Not urgent.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.2354
+      }
+    ]
+  },
+  {
+    "id": "D06",
+    "type": "direct",
+    "priority": "MEDIUM",
+    "expected_fix": "Windows-1252",
+    "subject": "Vendor CSV import fails on accented names",
+    "body": "The vendor import rejects rows with names like M\u00fcller or Jos\u00e9 with an invalid byte sequence error.",
+    "retrieved": [
+      {
+        "id": 576,
+        "subject": "Vendor import rejects file",
+        "problem": "Importing vendors from CSV fails with 'invalid byte sequence' on rows with accented names. Please look at this when possible.",
+        "resolution": "The file was saved in Windows-1252 encoding while the importer expects UTF-8. We re-saved the file as UTF-8 (CSV UTF-8 in Excel), fixed two rows with missing mandatory fields shown in the error log, and the import completed.",
+        "distance": 0.0557
+      },
+      {
+        "id": 1103,
+        "subject": "Vendor import rejects file",
+        "problem": "Importing vendors from CSV fails with 'invalid byte sequence' on rows with accented names. Please look at this when possible.",
+        "resolution": "The file was saved in Windows-1252 encoding while the importer expects UTF-8. We re-saved the file as UTF-8 (CSV UTF-8 in Excel), fixed two rows with missing mandatory fields shown in the error log, and the import completed.",
+        "distance": 0.0557
+      },
+      {
+        "id": 367,
+        "subject": "Vendor import rejects file",
+        "problem": "Importing vendors from CSV fails with 'invalid byte sequence' on rows with accented names. Nice to have for next quarter.",
+        "resolution": "The file was saved in Windows-1252 encoding while the importer expects UTF-8. We re-saved the file as UTF-8 (CSV UTF-8 in Excel), fixed two rows with missing mandatory fields shown in the error log, and the import completed.",
+        "distance": 0.067
+      },
+      {
+        "id": 628,
+        "subject": "Vendor import rejects file",
+        "problem": "Importing vendors from CSV fails with 'invalid byte sequence' on rows with accented names. Several departments are impacted.",
+        "resolution": "The file was saved in Windows-1252 encoding while the importer expects UTF-8. We re-saved the file as UTF-8 (CSV UTF-8 in Excel), fixed two rows with missing mandatory fields shown in the error log, and the import completed.",
+        "distance": 0.069
+      },
+      {
+        "id": 14,
+        "subject": "CSV import fails with encoding error",
+        "problem": "Importing vendors from CSV fails with 'invalid byte sequence' on rows with accented names. Please look at this when possible.",
+        "resolution": "The file was saved in Windows-1252 encoding while the importer expects UTF-8. We re-saved the file as UTF-8 (CSV UTF-8 in Excel), fixed two rows with missing mandatory fields shown in the error log, and the import completed.",
+        "distance": 0.0706
+      }
+    ]
+  },
+  {
+    "id": "D07",
+    "type": "direct",
+    "priority": "LOW",
+    "expected_fix": "pro-rated charge",
+    "subject": "Extra line on subscription invoice",
+    "body": "This month's subscription invoice has an extra line item we don't recognise. We added some seats mid-month.",
+    "retrieved": [
+      {
+        "id": 386,
+        "subject": "Update billing contact",
+        "problem": "Can you explain the extra line item on this month's subscription invoice? This affects most of our invoices.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.1675
+      },
+      {
+        "id": 1209,
+        "subject": "Question about our subscription invoice",
+        "problem": "Can you explain the extra line item on this month's subscription invoice? Nice to have for next quarter.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.1786
+      },
+      {
+        "id": 1291,
+        "subject": "Question about our subscription invoice",
+        "problem": "Can you explain the extra line item on this month's subscription invoice? Nice to have for next quarter.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.1786
+      },
+      {
+        "id": 1020,
+        "subject": "Question about our subscription invoice",
+        "problem": "Can you explain the extra line item on this month's subscription invoice? Nice to have for next quarter.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.1786
+      },
+      {
+        "id": 1495,
+        "subject": "Update billing contact",
+        "problem": "Can you explain the extra line item on this month's subscription invoice? Cosmetic issue only.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.1786
+      }
+    ]
+  },
+  {
+    "id": "D08",
+    "type": "direct",
+    "priority": "MEDIUM",
+    "expected_fix": "100 requests/second",
+    "subject": "Getting HTTP 429 from your API",
+    "body": "Our nightly integration started failing with 429 Too Many Requests from the REST API.",
+    "retrieved": [
+      {
+        "id": 260,
+        "subject": "API returns 429 Too Many Requests",
+        "problem": "Our integration started receiving 429 errors from the REST API during the nightly sync. Please look at this when possible.",
+        "resolution": "The integration exceeded the 100 requests/second tenant limit. We recommended batching calls with the bulk endpoint and honouring the Retry-After header; for webhooks we re-enabled the endpoint after the customer fixed their TLS certificate and replayed failed events.",
+        "distance": 0.1349
+      },
+      {
+        "id": 294,
+        "subject": "API returns 429 Too Many Requests",
+        "problem": "Our integration started receiving 429 errors from the REST API during the nightly sync. Please look at this when possible.",
+        "resolution": "The integration exceeded the 100 requests/second tenant limit. We recommended batching calls with the bulk endpoint and honouring the Retry-After header; for webhooks we re-enabled the endpoint after the customer fixed their TLS certificate and replayed failed events.",
+        "distance": 0.1349
+      },
+      {
+        "id": 369,
+        "subject": "API returns 429 Too Many Requests",
+        "problem": "Our integration started receiving 429 errors from the REST API during the nightly sync. Not urgent.",
+        "resolution": "The integration exceeded the 100 requests/second tenant limit. We recommended batching calls with the bulk endpoint and honouring the Retry-After header; for webhooks we re-enabled the endpoint after the customer fixed their TLS certificate and replayed failed events.",
+        "distance": 0.136
+      },
+      {
+        "id": 1113,
+        "subject": "API returns 429 Too Many Requests",
+        "problem": "Our integration started receiving 429 errors from the REST API during the nightly sync. Not urgent.",
+        "resolution": "The integration exceeded the 100 requests/second tenant limit. We recommended batching calls with the bulk endpoint and honouring the Retry-After header; for webhooks we re-enabled the endpoint after the customer fixed their TLS certificate and replayed failed events.",
+        "distance": 0.136
+      },
+      {
+        "id": 1441,
+        "subject": "API returns 429 Too Many Requests",
+        "problem": "Our integration started receiving 429 errors from the REST API during the nightly sync. We have no workaround and deadlines are this week.",
+        "resolution": "The integration exceeded the 100 requests/second tenant limit. We recommended batching calls with the bulk endpoint and honouring the Retry-After header; for webhooks we re-enabled the endpoint after the customer fixed their TLS certificate and replayed failed events.",
+        "distance": 0.1455
+      }
+    ]
+  },
+  {
+    "id": "D09",
+    "type": "direct",
+    "priority": "MEDIUM",
+    "expected_fix": "SMTP relay",
+    "subject": "No emails for purchase order approvals",
+    "body": "Approvers no longer get an email when a PO needs approval. Nothing in spam either.",
+    "retrieved": [
+      {
+        "id": 1406,
+        "subject": "Purchase order approval email not sent",
+        "problem": "POs are approved in the system but the notification email never arrives. Checked spam folders. Nice to have for next quarter.",
+        "resolution": "Outbound notifications were blocked because the SMTP relay credentials expired. We rotated the relay password in Admin > Notifications, sent a test mail, and replayed the queued notifications from the last 48 hours.",
+        "distance": 0.1335
+      },
+      {
+        "id": 1344,
+        "subject": "Purchase order approval email not sent",
+        "problem": "POs are approved in the system but the notification email never arrives. Checked spam folders. Several departments are impacted.",
+        "resolution": "Outbound notifications were blocked because the SMTP relay credentials expired. We rotated the relay password in Admin > Notifications, sent a test mail, and replayed the queued notifications from the last 48 hours.",
+        "distance": 0.1385
+      },
+      {
+        "id": 784,
+        "subject": "Purchase order approval email not sent",
+        "problem": "POs are approved in the system but the notification email never arrives. Checked spam folders. Several departments are impacted.",
+        "resolution": "Outbound notifications were blocked because the SMTP relay credentials expired. We rotated the relay password in Admin > Notifications, sent a test mail, and replayed the queued notifications from the last 48 hours.",
+        "distance": 0.1385
+      },
+      {
+        "id": 1263,
+        "subject": "Purchase order approval email not sent",
+        "problem": "POs are approved in the system but the notification email never arrives. Checked spam folders. Several departments are impacted.",
+        "resolution": "Outbound notifications were blocked because the SMTP relay credentials expired. We rotated the relay password in Admin > Notifications, sent a test mail, and replayed the queued notifications from the last 48 hours.",
+        "distance": 0.1385
+      },
+      {
+        "id": 422,
+        "subject": "Purchase order approval email not sent",
+        "problem": "POs are approved in the system but the notification email never arrives. Checked spam folders. This blocks our month-end close and we cannot pay suppliers.",
+        "resolution": "Outbound notifications were blocked because the SMTP relay credentials expired. We rotated the relay password in Admin > Notifications, sent a test mail, and replayed the queued notifications from the last 48 hours.",
+        "distance": 0.1453
+      }
+    ]
+  },
+  {
+    "id": "D10",
+    "type": "direct",
+    "priority": "HIGH",
+    "expected_fix": "legal-entity code",
+    "subject": "Open invoices missing after migration",
+    "body": "Around 300 open invoices from the legacy system did not come across in the go-live migration.",
+    "retrieved": [
+      {
+        "id": 1476,
+        "subject": "Open invoices disappeared",
+        "problem": "After go-live, roughly 300 open invoices from the old system are missing. Please look at this when possible.",
+        "resolution": "Records with a blank legal-entity code were filtered out by the migration mapping. We corrected the mapping, re-ran the delta migration for the affected entities and reconciled open-item totals against the legacy system with the customer.",
+        "distance": 0.1071
+      },
+      {
+        "id": 1212,
+        "subject": "Open invoices disappeared",
+        "problem": "After go-live, roughly 1500 open invoices from the old system are missing. There is a manual workaround but it takes time.",
+        "resolution": "Records with a blank legal-entity code were filtered out by the migration mapping. We corrected the mapping, re-ran the delta migration for the affected entities and reconciled open-item totals against the legacy system with the customer.",
+        "distance": 0.108
+      },
+      {
+        "id": 1395,
+        "subject": "Open invoices disappeared",
+        "problem": "After go-live, roughly 1500 open invoices from the old system are missing. There is a manual workaround but it takes time.",
+        "resolution": "Records with a blank legal-entity code were filtered out by the migration mapping. We corrected the mapping, re-ran the delta migration for the affected entities and reconciled open-item totals against the legacy system with the customer.",
+        "distance": 0.108
+      },
+      {
+        "id": 1022,
+        "subject": "Open invoices disappeared",
+        "problem": "After go-live, roughly 40 open invoices from the old system are missing. There is a manual workaround but it takes time.",
+        "resolution": "Records with a blank legal-entity code were filtered out by the migration mapping. We corrected the mapping, re-ran the delta migration for the affected entities and reconciled open-item totals against the legacy system with the customer.",
+        "distance": 0.1097
+      },
+      {
+        "id": 788,
+        "subject": "Open invoices disappeared",
+        "problem": "After go-live, roughly 120 open invoices from the old system are missing. Please look at this when possible.",
+        "resolution": "Records with a blank legal-entity code were filtered out by the migration mapping. We corrected the mapping, re-ran the delta migration for the affected entities and reconciled open-item totals against the legacy system with the customer.",
+        "distance": 0.1169
+      }
+    ]
+  },
+  {
+    "id": "D11",
+    "type": "direct",
+    "priority": "MEDIUM",
+    "expected_fix": "reporting snapshot",
+    "subject": "Trial balance doesn't match the ledger",
+    "body": "The trial balance report is off from the general ledger by a few thousand dollars. Some journals were back-dated.",
+    "retrieved": [
+      {
+        "id": 166,
+        "subject": "Trial balance does not match general ledger",
+        "problem": "Our monthly report shows different numbers than the screen. Please look at this when possible.",
+        "resolution": "The report used a cached snapshot that excluded back-dated postings. We refreshed the reporting snapshot, enabled 'Include late postings' in the report settings and re-ran it; totals now reconcile with the ledger.",
+        "distance": 0.0983
+      },
+      {
+        "id": 669,
+        "subject": "Trial balance does not match general ledger",
+        "problem": "Our monthly report shows different numbers than the screen. Just a question when you have time.",
+        "resolution": "The report used a cached snapshot that excluded back-dated postings. We refreshed the reporting snapshot, enabled 'Include late postings' in the report settings and re-ran it; totals now reconcile with the ledger.",
+        "distance": 0.1028
+      },
+      {
+        "id": 923,
+        "subject": "Trial balance does not match general ledger",
+        "problem": "Our monthly report shows different numbers than the screen. There is a manual workaround but it takes time.",
+        "resolution": "The report used a cached snapshot that excluded back-dated postings. We refreshed the reporting snapshot, enabled 'Include late postings' in the report settings and re-ran it; totals now reconcile with the ledger.",
+        "distance": 0.1054
+      },
+      {
+        "id": 779,
+        "subject": "Trial balance does not match general ledger",
+        "problem": "Our monthly report shows different numbers than the screen. Nice to have for next quarter.",
+        "resolution": "The report used a cached snapshot that excluded back-dated postings. We refreshed the reporting snapshot, enabled 'Include late postings' in the report settings and re-ran it; totals now reconcile with the ledger.",
+        "distance": 0.1108
+      },
+      {
+        "id": 634,
+        "subject": "Trial balance does not match general ledger",
+        "problem": "Our monthly report shows different numbers than the screen. It happens intermittently.",
+        "resolution": "The report used a cached snapshot that excluded back-dated postings. We refreshed the reporting snapshot, enabled 'Include late postings' in the report settings and re-ran it; totals now reconcile with the ledger.",
+        "distance": 0.1145
+      }
+    ]
+  },
+  {
+    "id": "D12",
+    "type": "direct",
+    "priority": "LOW",
+    "expected_fix": "Customize > Columns",
+    "subject": "Add cost centre to open invoices report",
+    "body": "Can we add a cost centre column to the open invoices report and have it emailed weekly?",
+    "retrieved": [
+      {
+        "id": 942,
+        "subject": "Can we schedule a report by email?",
+        "problem": "Is it possible to add the cost centre column to the open invoices report? Please look at this when possible.",
+        "resolution": "This can be configured without a code change: open the report, choose Customize > Columns to add fields, and use Schedule > Email delivery for recurring sends. For a sharp logo, upload a PNG of at least 600px width under Branding.",
+        "distance": 0.0791
+      },
+      {
+        "id": 880,
+        "subject": "Can we schedule a report by email?",
+        "problem": "Is it possible to add the cost centre column to the open invoices report? Please look at this when possible.",
+        "resolution": "This can be configured without a code change: open the report, choose Customize > Columns to add fields, and use Schedule > Email delivery for recurring sends. For a sharp logo, upload a PNG of at least 600px width under Branding.",
+        "distance": 0.0791
+      },
+      {
+        "id": 698,
+        "subject": "Can we schedule a report by email?",
+        "problem": "Is it possible to add the cost centre column to the open invoices report? Please look at this when possible.",
+        "resolution": "This can be configured without a code change: open the report, choose Customize > Columns to add fields, and use Schedule > Email delivery for recurring sends. For a sharp logo, upload a PNG of at least 600px width under Branding.",
+        "distance": 0.0791
+      },
+      {
+        "id": 437,
+        "subject": "Can we schedule a report by email?",
+        "problem": "Is it possible to add the cost centre column to the open invoices report? This affects most of our invoices.",
+        "resolution": "This can be configured without a code change: open the report, choose Customize > Columns to add fields, and use Schedule > Email delivery for recurring sends. For a sharp logo, upload a PNG of at least 600px width under Branding.",
+        "distance": 0.0814
+      },
+      {
+        "id": 990,
+        "subject": "Can we schedule a report by email?",
+        "problem": "Is it possible to add the cost centre column to the open invoices report? This affects most of our invoices.",
+        "resolution": "This can be configured without a code change: open the report, choose Customize > Columns to add fields, and use Schedule > Email delivery for recurring sends. For a sharp logo, upload a PNG of at least 600px width under Branding.",
+        "distance": 0.0814
+      }
+    ]
+  },
+  {
+    "id": "P01",
+    "type": "paraphrase",
+    "priority": "HIGH",
+    "expected_fix": "cost-centre hierarchy",
+    "subject": "Nobody can sign off supplier bills",
+    "body": "Since the new system went live our managers never see supplier bills waiting for their sign-off. They just sit there.",
+    "retrieved": [
+      {
+        "id": 807,
+        "subject": "Payments not syncing to bank",
+        "problem": "Payment runs complete in Procurement but nothing shows up on the bank side. All 120 users are affected and business has stopped.",
+        "resolution": "The bank switched to the ISO 20022 pain.001.001.09 format and our connector was still sending version 03. We updated the payment-file format in Integration > Bank Connector, re-validated vendor IBANs and re-sent the failed batch.",
+        "distance": 0.5732
+      },
+      {
+        "id": 253,
+        "subject": "Request: add user to Finance role",
+        "problem": "Please add the user to the Finance Approver role so they can see invoices. This blocks our month-end close and we cannot pay suppliers.",
+        "resolution": "Access is managed by your tenant administrator. We assigned the requested role via Admin > Users > Roles and sent a fresh password-reset link valid for 24 hours. Ask your admin to raise future access requests through the self-service portal.",
+        "distance": 0.5871
+      },
+      {
+        "id": 841,
+        "subject": "Invoice approval fails after go-live",
+        "problem": "After we switched to the new approval hierarchy, invoices sit in Pending approval forever. This blocks our month-end close and we cannot pay suppliers.",
+        "resolution": "The approval rule referenced a cost-centre hierarchy that was not migrated at go-live. We re-ran the hierarchy sync job, re-assigned the approver group on rule PO-STD, and resubmitted the stuck invoices with the 'Retry workflow' action. New invoices now route correctly.",
+        "distance": 0.5918
+      },
+      {
+        "id": 313,
+        "subject": "Payments not syncing to bank",
+        "problem": "Payment runs complete in Procurement but nothing shows up on the bank side. The whole procurement team is blocked.",
+        "resolution": "The bank switched to the ISO 20022 pain.001.001.09 format and our connector was still sending version 03. We updated the payment-file format in Integration > Bank Connector, re-validated vendor IBANs and re-sent the failed batch.",
+        "distance": 0.5939
+      },
+      {
+        "id": 265,
+        "subject": "Request copy of last invoice",
+        "problem": "Can you explain the extra line item on this month's subscription invoice? This blocks our month-end close and we cannot pay suppliers.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.5948
+      }
+    ]
+  },
+  {
+    "id": "P02",
+    "type": "paraphrase",
+    "priority": "CRITICAL",
+    "expected_fix": "identity provider certificate",
+    "subject": "Everyone kicked back to the login page",
+    "body": "Staff enter their company credentials and land straight back on the sign-in screen, over and over. Our security team swapped a certificate on Friday.",
+    "retrieved": [
+      {
+        "id": 951,
+        "subject": "Users cannot log in after SSO change",
+        "problem": "Nobody on the procurement team can sign in through single sign-on. Nice to have for next quarter.",
+        "resolution": "The identity provider certificate had been renewed but the new signing certificate was not uploaded to the application. We uploaded the new certificate in Security > SSO, cleared the metadata cache and confirmed login works for test users.",
+        "distance": 0.3824
+      },
+      {
+        "id": 562,
+        "subject": "Users cannot log in after SSO change",
+        "problem": "Nobody on the procurement team can sign in through single sign-on. Not urgent.",
+        "resolution": "The identity provider certificate had been renewed but the new signing certificate was not uploaded to the application. We uploaded the new certificate in Security > SSO, cleared the metadata cache and confirmed login works for test users.",
+        "distance": 0.3999
+      },
+      {
+        "id": 1313,
+        "subject": "Users cannot log in after SSO change",
+        "problem": "Nobody on the procurement team can sign in through single sign-on. Cosmetic issue only.",
+        "resolution": "The identity provider certificate had been renewed but the new signing certificate was not uploaded to the application. We uploaded the new certificate in Security > SSO, cleared the metadata cache and confirmed login works for test users.",
+        "distance": 0.4114
+      },
+      {
+        "id": 965,
+        "subject": "Users cannot log in after SSO change",
+        "problem": "Login fails with 'SAML response signature invalid' (HTTP 401). This started after IT renewed the IdP certificate. Nice to have for next quarter.",
+        "resolution": "The identity provider certificate had been renewed but the new signing certificate was not uploaded to the application. We uploaded the new certificate in Security > SSO, cleared the metadata cache and confirmed login works for test users.",
+        "distance": 0.4256
+      },
+      {
+        "id": 483,
+        "subject": "Users cannot log in after SSO change",
+        "problem": "Nobody on the accounting team can sign in through single sign-on. Nice to have for next quarter.",
+        "resolution": "The identity provider certificate had been renewed but the new signing certificate was not uploaded to the application. We uploaded the new certificate in Security > SSO, cleared the metadata cache and confirmed login works for test users.",
+        "distance": 0.4312
+      }
+    ]
+  },
+  {
+    "id": "P03",
+    "type": "paraphrase",
+    "priority": "HIGH",
+    "expected_fix": "ISO 20022",
+    "subject": "Supplier payments never arrive",
+    "body": "Payment runs finish fine on our side but the money never leaves the bank. The bank says our file is in an old format.",
+    "retrieved": [
+      {
+        "id": 287,
+        "subject": "Payments not syncing to bank",
+        "problem": "Payment runs complete in Procurement but nothing shows up on the bank side. It happens intermittently.",
+        "resolution": "The bank switched to the ISO 20022 pain.001.001.09 format and our connector was still sending version 03. We updated the payment-file format in Integration > Bank Connector, re-validated vendor IBANs and re-sent the failed batch.",
+        "distance": 0.3568
+      },
+      {
+        "id": 313,
+        "subject": "Payments not syncing to bank",
+        "problem": "Payment runs complete in Procurement but nothing shows up on the bank side. The whole procurement team is blocked.",
+        "resolution": "The bank switched to the ISO 20022 pain.001.001.09 format and our connector was still sending version 03. We updated the payment-file format in Integration > Bank Connector, re-validated vendor IBANs and re-sent the failed batch.",
+        "distance": 0.3759
+      },
+      {
+        "id": 883,
+        "subject": "Payment file rejected by bank",
+        "problem": "Payment runs complete in Accounts Receivable but nothing shows up on the bank side. It happens intermittently.",
+        "resolution": "The bank switched to the ISO 20022 pain.001.001.09 format and our connector was still sending version 03. We updated the payment-file format in Integration > Bank Connector, re-validated vendor IBANs and re-sent the failed batch.",
+        "distance": 0.3783
+      },
+      {
+        "id": 1254,
+        "subject": "Payment file rejected by bank",
+        "problem": "Payment runs complete in Expenses but nothing shows up on the bank side. Production is down for all users.",
+        "resolution": "The bank switched to the ISO 20022 pain.001.001.09 format and our connector was still sending version 03. We updated the payment-file format in Integration > Bank Connector, re-validated vendor IBANs and re-sent the failed batch.",
+        "distance": 0.3793
+      },
+      {
+        "id": 752,
+        "subject": "Payments not syncing to bank",
+        "problem": "Payment runs complete in Procurement but nothing shows up on the bank side. There is a manual workaround but it takes time.",
+        "resolution": "The bank switched to the ISO 20022 pain.001.001.09 format and our connector was still sending version 03. We updated the payment-file format in Integration > Bank Connector, re-validated vendor IBANs and re-sent the failed batch.",
+        "distance": 0.3803
+      }
+    ]
+  },
+  {
+    "id": "P04",
+    "type": "paraphrase",
+    "priority": "HIGH",
+    "expected_fix": "missing index",
+    "subject": "Accounting screens crawling since update",
+    "body": "Ever since the platform update, posting anything in the ledger takes minutes and often errors out with a timeout.",
+    "retrieved": [
+      {
+        "id": 939,
+        "subject": "Pages take minutes to load",
+        "problem": "During month-end close, posting journals in General Ledger times out after 60 seconds (ORA-01403). Nice to have for next quarter.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.3936
+      },
+      {
+        "id": 1036,
+        "subject": "Timeouts when posting journals",
+        "problem": "During month-end close, posting journals in General Ledger times out after 60 seconds (WF-ROUTE-404). Not urgent.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.4084
+      },
+      {
+        "id": 753,
+        "subject": "Timeouts when posting journals",
+        "problem": "During month-end close, posting journals in General Ledger times out after 60 seconds (ORA-01403). It happens intermittently.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.4104
+      },
+      {
+        "id": 1284,
+        "subject": "Pages take minutes to load",
+        "problem": "During month-end close, posting journals in General Ledger times out after 60 seconds (HTTP 401). This affects most of our invoices.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.4182
+      },
+      {
+        "id": 451,
+        "subject": "Timeouts when posting journals",
+        "problem": "During month-end close, posting journals in General Ledger times out after 60 seconds (ORA-01403). Not urgent.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.4349
+      }
+    ]
+  },
+  {
+    "id": "P05",
+    "type": "paraphrase",
+    "priority": "MEDIUM",
+    "expected_fix": "Windows-1252",
+    "subject": "Spreadsheet upload garbles special characters",
+    "body": "When we upload our supplier spreadsheet saved from Excel, any name with umlauts or accents makes the upload fail.",
+    "retrieved": [
+      {
+        "id": 384,
+        "subject": "CSV import fails with encoding error",
+        "problem": "Importing vendors from CSV fails with 'invalid byte sequence' on rows with accented names. A few users are affected.",
+        "resolution": "The file was saved in Windows-1252 encoding while the importer expects UTF-8. We re-saved the file as UTF-8 (CSV UTF-8 in Excel), fixed two rows with missing mandatory fields shown in the error log, and the import completed.",
+        "distance": 0.4485
+      },
+      {
+        "id": 131,
+        "subject": "CSV import fails with encoding error",
+        "problem": "Importing vendors from CSV fails with 'invalid byte sequence' on rows with accented names. Cosmetic issue only.",
+        "resolution": "The file was saved in Windows-1252 encoding while the importer expects UTF-8. We re-saved the file as UTF-8 (CSV UTF-8 in Excel), fixed two rows with missing mandatory fields shown in the error log, and the import completed.",
+        "distance": 0.4578
+      },
+      {
+        "id": 26,
+        "subject": "CSV import fails with encoding error",
+        "problem": "Importing vendors from CSV fails with 'invalid byte sequence' on rows with accented names. Not urgent.",
+        "resolution": "The file was saved in Windows-1252 encoding while the importer expects UTF-8. We re-saved the file as UTF-8 (CSV UTF-8 in Excel), fixed two rows with missing mandatory fields shown in the error log, and the import completed.",
+        "distance": 0.466
+      },
+      {
+        "id": 1224,
+        "subject": "Vendor import rejects file",
+        "problem": "Importing vendors from CSV fails with 'invalid byte sequence' on rows with accented names. This affects most of our invoices.",
+        "resolution": "The file was saved in Windows-1252 encoding while the importer expects UTF-8. We re-saved the file as UTF-8 (CSV UTF-8 in Excel), fixed two rows with missing mandatory fields shown in the error log, and the import completed.",
+        "distance": 0.4679
+      },
+      {
+        "id": 818,
+        "subject": "CSV import fails with encoding error",
+        "problem": "Importing vendors from CSV fails with 'invalid byte sequence' on rows with accented names. Nice to have for next quarter.",
+        "resolution": "The file was saved in Windows-1252 encoding while the importer expects UTF-8. We re-saved the file as UTF-8 (CSV UTF-8 in Excel), fixed two rows with missing mandatory fields shown in the error log, and the import completed.",
+        "distance": 0.4721
+      }
+    ]
+  },
+  {
+    "id": "P06",
+    "type": "paraphrase",
+    "priority": "LOW",
+    "expected_fix": "pro-rated charge",
+    "subject": "Why did our bill go up?",
+    "body": "Our monthly bill is higher than usual and there's a partial charge on it. We onboarded three new colleagues in the middle of the month.",
+    "retrieved": [
+      {
+        "id": 13,
+        "subject": "Update billing contact",
+        "problem": "Can you explain the extra line item on this month's subscription invoice? All 300 users are affected and business has stopped.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.458
+      },
+      {
+        "id": 203,
+        "subject": "Update billing contact",
+        "problem": "Can you explain the extra line item on this month's subscription invoice? Payroll cannot run until this is fixed.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.4869
+      },
+      {
+        "id": 1334,
+        "subject": "Update billing contact",
+        "problem": "Please send a copy of last month's invoice for our records. A few users are affected.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.4912
+      },
+      {
+        "id": 680,
+        "subject": "Update billing contact",
+        "problem": "Please send a copy of last month's invoice for our records. A few users are affected.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.4912
+      },
+      {
+        "id": 24,
+        "subject": "Wrong currency on new invoices",
+        "problem": "Someone closed the current fiscal period and now nobody can post. This affects most of our invoices.",
+        "resolution": "The setting was inherited from the template company created during implementation. We corrected the default on the customer group and legal entity, reopened the period where needed with an audit note, and confirmed new documents pick up the right values.",
+        "distance": 0.5012
+      }
+    ]
+  },
+  {
+    "id": "P07",
+    "type": "paraphrase",
+    "priority": "MEDIUM",
+    "expected_fix": "External ID",
+    "subject": "Customer list keeps doubling",
+    "body": "Every time our CRM talks to your system we get a second Acme Ltd, a second Globex, and so on.",
+    "retrieved": [
+      {
+        "id": 767,
+        "subject": "Duplicate accounts after Salesforce sync",
+        "problem": "Every sync run creates a new copy of customers that already exist in Accounts Receivable. Nice to have for next quarter.",
+        "resolution": "The connector was matching customers on name instead of external ID. We switched the match key to External ID, ran the duplicate-merge utility on affected records and re-ran the sync in preview mode to confirm no new duplicates.",
+        "distance": 0.4899
+      },
+      {
+        "id": 392,
+        "subject": "Duplicate accounts after Salesforce sync",
+        "problem": "We now have duplicate customer records since enabling the CRM connector. This affects most of our invoices.",
+        "resolution": "The connector was matching customers on name instead of external ID. We switched the match key to External ID, ran the duplicate-merge utility on affected records and re-ran the sync in preview mode to confirm no new duplicates.",
+        "distance": 0.5063
+      },
+      {
+        "id": 597,
+        "subject": "Duplicate accounts after Salesforce sync",
+        "problem": "We now have duplicate customer records since enabling the CRM connector. This affects most of our invoices.",
+        "resolution": "The connector was matching customers on name instead of external ID. We switched the match key to External ID, ran the duplicate-merge utility on affected records and re-ran the sync in preview mode to confirm no new duplicates.",
+        "distance": 0.5063
+      },
+      {
+        "id": 630,
+        "subject": "Duplicate accounts after Salesforce sync",
+        "problem": "We now have duplicate customer records since enabling the CRM connector. This affects most of our invoices.",
+        "resolution": "The connector was matching customers on name instead of external ID. We switched the match key to External ID, ran the duplicate-merge utility on affected records and re-ran the sync in preview mode to confirm no new duplicates.",
+        "distance": 0.5063
+      },
+      {
+        "id": 47,
+        "subject": "Duplicate accounts after Salesforce sync",
+        "problem": "We now have duplicate customer records since enabling the CRM connector. This affects most of our invoices.",
+        "resolution": "The connector was matching customers on name instead of external ID. We switched the match key to External ID, ran the duplicate-merge utility on affected records and re-ran the sync in preview mode to confirm no new duplicates.",
+        "distance": 0.5063
+      }
+    ]
+  },
+  {
+    "id": "P08",
+    "type": "paraphrase",
+    "priority": "LOW",
+    "expected_fix": "Workflow > Rules",
+    "subject": "Want CFO to approve big purchases",
+    "body": "How can we make purchase orders above 50k also require approval from our CFO?",
+    "retrieved": [
+      {
+        "id": 1070,
+        "subject": "Change approval threshold",
+        "problem": "Can we add the CFO as a final approver for large purchase orders? There is a manual workaround but it takes time.",
+        "resolution": "Approval thresholds are configurable: in Workflow > Rules add a condition on amount and a second approval step assigned to the CFO role. Test the rule in sandbox before activating it in production.",
+        "distance": 0.2235
+      },
+      {
+        "id": 1073,
+        "subject": "Change approval threshold",
+        "problem": "Can we add the CFO as a final approver for large purchase orders? There is a manual workaround but it takes time.",
+        "resolution": "Approval thresholds are configurable: in Workflow > Rules add a condition on amount and a second approval step assigned to the CFO role. Test the rule in sandbox before activating it in production.",
+        "distance": 0.2235
+      },
+      {
+        "id": 493,
+        "subject": "Change approval threshold",
+        "problem": "Can we add the CFO as a final approver for large purchase orders? There is a manual workaround but it takes time.",
+        "resolution": "Approval thresholds are configurable: in Workflow > Rules add a condition on amount and a second approval step assigned to the CFO role. Test the rule in sandbox before activating it in production.",
+        "distance": 0.2235
+      },
+      {
+        "id": 886,
+        "subject": "Change approval threshold",
+        "problem": "Can we add the CFO as a final approver for large purchase orders? There is a manual workaround but it takes time.",
+        "resolution": "Approval thresholds are configurable: in Workflow > Rules add a condition on amount and a second approval step assigned to the CFO role. Test the rule in sandbox before activating it in production.",
+        "distance": 0.2235
+      },
+      {
+        "id": 323,
+        "subject": "Change approval threshold",
+        "problem": "Can we add the CFO as a final approver for large purchase orders? There is a manual workaround but it takes time.",
+        "resolution": "Approval thresholds are configurable: in Workflow > Rules add a condition on amount and a second approval step assigned to the CFO role. Test the rule in sandbox before activating it in production.",
+        "distance": 0.2235
+      }
+    ]
+  },
+  {
+    "id": "P09",
+    "type": "paraphrase",
+    "priority": "LOW",
+    "expected_fix": "tenant administrator",
+    "subject": "New hire needs finance access",
+    "body": "We have a new starter in accounts who needs to be able to view invoices. Can you give her access?",
+    "retrieved": [
+      {
+        "id": 253,
+        "subject": "Request: add user to Finance role",
+        "problem": "Please add the user to the Finance Approver role so they can see invoices. This blocks our month-end close and we cannot pay suppliers.",
+        "resolution": "Access is managed by your tenant administrator. We assigned the requested role via Admin > Users > Roles and sent a fresh password-reset link valid for 24 hours. Ask your admin to raise future access requests through the self-service portal.",
+        "distance": 0.354
+      },
+      {
+        "id": 211,
+        "subject": "Request: add user to Finance role",
+        "problem": "Please add the user to the Finance Approver role so they can see invoices. There is a manual workaround but it takes time.",
+        "resolution": "Access is managed by your tenant administrator. We assigned the requested role via Admin > Users > Roles and sent a fresh password-reset link valid for 24 hours. Ask your admin to raise future access requests through the self-service portal.",
+        "distance": 0.3543
+      },
+      {
+        "id": 1307,
+        "subject": "Request: add user to Finance role",
+        "problem": "Please add the user to the Finance Approver role so they can see invoices. Payroll cannot run until this is fixed.",
+        "resolution": "Access is managed by your tenant administrator. We assigned the requested role via Admin > Users > Roles and sent a fresh password-reset link valid for 24 hours. Ask your admin to raise future access requests through the self-service portal.",
+        "distance": 0.3646
+      },
+      {
+        "id": 57,
+        "subject": "Request: add user to Finance role",
+        "problem": "Please add the user to the Finance Approver role so they can see invoices. The whole procurement team is blocked.",
+        "resolution": "Access is managed by your tenant administrator. We assigned the requested role via Admin > Users > Roles and sent a fresh password-reset link valid for 24 hours. Ask your admin to raise future access requests through the self-service portal.",
+        "distance": 0.369
+      },
+      {
+        "id": 318,
+        "subject": "Request: add user to Finance role",
+        "problem": "Please add the user to the Finance Approver role so they can see invoices. Please look at this when possible.",
+        "resolution": "Access is managed by your tenant administrator. We assigned the requested role via Admin > Users > Roles and sent a fresh password-reset link valid for 24 hours. Ask your admin to raise future access requests through the self-service portal.",
+        "distance": 0.3695
+      }
+    ]
+  },
+  {
+    "id": "P10",
+    "type": "paraphrase",
+    "priority": "LOW",
+    "expected_fix": "cache pre-warming",
+    "subject": "Home page slow first thing",
+    "body": "The landing dashboard takes about twenty seconds when we log in at 8am. After that it's quick.",
+    "retrieved": [
+      {
+        "id": 248,
+        "subject": "Dashboard loads slowly in the morning",
+        "problem": "The home dashboard takes about 20 seconds to load first thing in the morning, then it's fine. A few users are affected.",
+        "resolution": "The first load warms the analytics cache, which is expected after the nightly refresh. We enabled cache pre-warming at 6am and suggested filtering the export by date range to reduce file size.",
+        "distance": 0.2738
+      },
+      {
+        "id": 156,
+        "subject": "Dashboard loads slowly in the morning",
+        "problem": "The home dashboard takes about 20 seconds to load first thing in the morning, then it's fine. A few users are affected.",
+        "resolution": "The first load warms the analytics cache, which is expected after the nightly refresh. We enabled cache pre-warming at 6am and suggested filtering the export by date range to reduce file size.",
+        "distance": 0.2738
+      },
+      {
+        "id": 964,
+        "subject": "Dashboard loads slowly in the morning",
+        "problem": "The home dashboard takes about 20 seconds to load first thing in the morning, then it's fine. A few users are affected.",
+        "resolution": "The first load warms the analytics cache, which is expected after the nightly refresh. We enabled cache pre-warming at 6am and suggested filtering the export by date range to reduce file size.",
+        "distance": 0.2738
+      },
+      {
+        "id": 1015,
+        "subject": "Dashboard loads slowly in the morning",
+        "problem": "The home dashboard takes about 20 seconds to load first thing in the morning, then it's fine. Cosmetic issue only.",
+        "resolution": "The first load warms the analytics cache, which is expected after the nightly refresh. We enabled cache pre-warming at 6am and suggested filtering the export by date range to reduce file size.",
+        "distance": 0.2748
+      },
+      {
+        "id": 476,
+        "subject": "Dashboard loads slowly in the morning",
+        "problem": "The home dashboard takes about 20 seconds to load first thing in the morning, then it's fine. Cosmetic issue only.",
+        "resolution": "The first load warms the analytics cache, which is expected after the nightly refresh. We enabled cache pre-warming at 6am and suggested filtering the export by date range to reduce file size.",
+        "distance": 0.2748
+      }
+    ]
+  },
+  {
+    "id": "N01",
+    "type": "near_miss",
+    "priority": "HIGH",
+    "expected_fix": null,
+    "why": "Approvals fail because the approver left and was deactivated, not because of a missing hierarchy migration.",
+    "subject": "Invoices stuck with an approver who left",
+    "body": "Invoices are stuck in approval because they're all assigned to Dana, who left the company last month and whose account was deactivated. Everything else routes fine.",
+    "retrieved": [
+      {
+        "id": 106,
+        "subject": "Invoices stuck in 'Pending approval'",
+        "problem": "Invoice approvals in Accounts Receivable fail with error ERR-4012. Approvers see nothing in their inbox. Several departments are impacted.",
+        "resolution": "The approval rule referenced a cost-centre hierarchy that was not migrated at go-live. We re-ran the hierarchy sync job, re-assigned the approver group on rule AP-INV-HIGH, and resubmitted the stuck invoices with the 'Retry workflow' action. New invoices now route correctly.",
+        "distance": 0.2576
+      },
+      {
+        "id": 1030,
+        "subject": "Invoices stuck in 'Pending approval'",
+        "problem": "After we switched to the new approval hierarchy, invoices sit in Pending approval forever. Several departments are impacted.",
+        "resolution": "The approval rule referenced a cost-centre hierarchy that was not migrated at go-live. We re-ran the hierarchy sync job, re-assigned the approver group on rule INV-OVER-10K, and resubmitted the stuck invoices with the 'Retry workflow' action. New invoices now route correctly.",
+        "distance": 0.267
+      },
+      {
+        "id": 277,
+        "subject": "Invoices stuck in 'Pending approval'",
+        "problem": "After we switched to the new approval hierarchy, invoices sit in Pending approval forever. Several departments are impacted.",
+        "resolution": "The approval rule referenced a cost-centre hierarchy that was not migrated at go-live. We re-ran the hierarchy sync job, re-assigned the approver group on rule AP-INV-01, and resubmitted the stuck invoices with the 'Retry workflow' action. New invoices now route correctly.",
+        "distance": 0.267
+      },
+      {
+        "id": 290,
+        "subject": "Invoices stuck in 'Pending approval'",
+        "problem": "After we switched to the new approval hierarchy, invoices sit in Pending approval forever. Several departments are impacted.",
+        "resolution": "The approval rule referenced a cost-centre hierarchy that was not migrated at go-live. We re-ran the hierarchy sync job, re-assigned the approver group on rule INV-OVER-10K, and resubmitted the stuck invoices with the 'Retry workflow' action. New invoices now route correctly.",
+        "distance": 0.267
+      },
+      {
+        "id": 801,
+        "subject": "Invoices stuck in 'Pending approval'",
+        "problem": "Invoice approvals in Accounts Receivable fail with error ORA-01403. Approvers see nothing in their inbox. Cosmetic issue only.",
+        "resolution": "The approval rule referenced a cost-centre hierarchy that was not migrated at go-live. We re-ran the hierarchy sync job, re-assigned the approver group on rule INV-OVER-10K, and resubmitted the stuck invoices with the 'Retry workflow' action. New invoices now route correctly.",
+        "distance": 0.269
+      }
+    ]
+  },
+  {
+    "id": "N02",
+    "type": "near_miss",
+    "priority": "HIGH",
+    "expected_fix": null,
+    "why": "Login succeeds; the problem is MFA push delivery, not the IdP certificate.",
+    "subject": "MFA push notifications not arriving",
+    "body": "Users can enter their SSO password fine but the MFA push to their phones never arrives, so they can't finish logging in.",
+    "retrieved": [
+      {
+        "id": 1388,
+        "subject": "Users cannot log in after SSO change",
+        "problem": "Nobody on the treasury team can sign in through single sign-on. We have no workaround and deadlines are this week.",
+        "resolution": "The identity provider certificate had been renewed but the new signing certificate was not uploaded to the application. We uploaded the new certificate in Security > SSO, cleared the metadata cache and confirmed login works for test users.",
+        "distance": 0.4873
+      },
+      {
+        "id": 995,
+        "subject": "Users cannot log in after SSO change",
+        "problem": "Nobody on the treasury team can sign in through single sign-on. Please look at this when possible.",
+        "resolution": "The identity provider certificate had been renewed but the new signing certificate was not uploaded to the application. We uploaded the new certificate in Security > SSO, cleared the metadata cache and confirmed login works for test users.",
+        "distance": 0.5015
+      },
+      {
+        "id": 533,
+        "subject": "SSO login loop",
+        "problem": "Nobody on the procurement team can sign in through single sign-on. We have no workaround and deadlines are this week.",
+        "resolution": "The identity provider certificate had been renewed but the new signing certificate was not uploaded to the application. We uploaded the new certificate in Security > SSO, cleared the metadata cache and confirmed login works for test users.",
+        "distance": 0.508
+      },
+      {
+        "id": 951,
+        "subject": "Users cannot log in after SSO change",
+        "problem": "Nobody on the procurement team can sign in through single sign-on. Nice to have for next quarter.",
+        "resolution": "The identity provider certificate had been renewed but the new signing certificate was not uploaded to the application. We uploaded the new certificate in Security > SSO, cleared the metadata cache and confirmed login works for test users.",
+        "distance": 0.5183
+      },
+      {
+        "id": 892,
+        "subject": "SSO login loop",
+        "problem": "Nobody on the treasury team can sign in through single sign-on. Nice to have for next quarter.",
+        "resolution": "The identity provider certificate had been renewed but the new signing certificate was not uploaded to the application. We uploaded the new certificate in Security > SSO, cleared the metadata cache and confirmed login works for test users.",
+        "distance": 0.5202
+      }
+    ]
+  },
+  {
+    "id": "N03",
+    "type": "near_miss",
+    "priority": "MEDIUM",
+    "expected_fix": null,
+    "why": "Bank statement import duplicates, not outbound payment file format.",
+    "subject": "Bank statement import shows every transaction twice",
+    "body": "Since Tuesday the daily bank statement import brings in each transaction twice, so reconciliation is a mess. Payments themselves go out fine.",
+    "retrieved": [
+      {
+        "id": 1012,
+        "subject": "Payments not syncing to bank",
+        "problem": "The nightly payment export to the bank failed with timeout after 60s. No payments were sent. Please look at this when possible.",
+        "resolution": "The bank switched to the ISO 20022 pain.001.001.09 format and our connector was still sending version 03. We updated the payment-file format in Integration > Bank Connector, re-validated vendor IBANs and re-sent the failed batch.",
+        "distance": 0.3937
+      },
+      {
+        "id": 1310,
+        "subject": "Payments not syncing to bank",
+        "problem": "The nightly payment export to the bank failed with timeout after 60s. No payments were sent. Several departments are impacted.",
+        "resolution": "The bank switched to the ISO 20022 pain.001.001.09 format and our connector was still sending version 03. We updated the payment-file format in Integration > Bank Connector, re-validated vendor IBANs and re-sent the failed batch.",
+        "distance": 0.3939
+      },
+      {
+        "id": 287,
+        "subject": "Payments not syncing to bank",
+        "problem": "Payment runs complete in Procurement but nothing shows up on the bank side. It happens intermittently.",
+        "resolution": "The bank switched to the ISO 20022 pain.001.001.09 format and our connector was still sending version 03. We updated the payment-file format in Integration > Bank Connector, re-validated vendor IBANs and re-sent the failed batch.",
+        "distance": 0.4353
+      },
+      {
+        "id": 68,
+        "subject": "Payments not syncing to bank",
+        "problem": "Payment runs complete in Expenses but nothing shows up on the bank side. It happens intermittently.",
+        "resolution": "The bank switched to the ISO 20022 pain.001.001.09 format and our connector was still sending version 03. We updated the payment-file format in Integration > Bank Connector, re-validated vendor IBANs and re-sent the failed batch.",
+        "distance": 0.445
+      },
+      {
+        "id": 402,
+        "subject": "Payments not syncing to bank",
+        "problem": "The bank rejected our payment file with 'invalid IBAN format' for several vendors. Nice to have for next quarter.",
+        "resolution": "The bank switched to the ISO 20022 pain.001.001.09 format and our connector was still sending version 03. We updated the payment-file format in Integration > Bank Connector, re-validated vendor IBANs and re-sent the failed batch.",
+        "distance": 0.4553
+      }
+    ]
+  },
+  {
+    "id": "N04",
+    "type": "near_miss",
+    "priority": "MEDIUM",
+    "expected_fix": null,
+    "why": "Import fails on file size, not encoding.",
+    "subject": "Vendor import fails for large file",
+    "body": "Our vendor import file is 80 MB and the wizard rejects it with 'file too large'. Smaller files work. There are no special characters in it.",
+    "retrieved": [
+      {
+        "id": 23,
+        "subject": "Vendor import rejects file",
+        "problem": "The import wizard rejects our file with timeout after 60s. Not urgent.",
+        "resolution": "The file was saved in Windows-1252 encoding while the importer expects UTF-8. We re-saved the file as UTF-8 (CSV UTF-8 in Excel), fixed two rows with missing mandatory fields shown in the error log, and the import completed.",
+        "distance": 0.2666
+      },
+      {
+        "id": 1357,
+        "subject": "Vendor import rejects file",
+        "problem": "About 1500 rows failed during the data migration import with no clear message. Not urgent.",
+        "resolution": "The file was saved in Windows-1252 encoding while the importer expects UTF-8. We re-saved the file as UTF-8 (CSV UTF-8 in Excel), fixed two rows with missing mandatory fields shown in the error log, and the import completed.",
+        "distance": 0.3111
+      },
+      {
+        "id": 1137,
+        "subject": "Vendor import rejects file",
+        "problem": "About 1500 rows failed during the data migration import with no clear message. Not urgent.",
+        "resolution": "The file was saved in Windows-1252 encoding while the importer expects UTF-8. We re-saved the file as UTF-8 (CSV UTF-8 in Excel), fixed two rows with missing mandatory fields shown in the error log, and the import completed.",
+        "distance": 0.3111
+      },
+      {
+        "id": 271,
+        "subject": "Vendor import rejects file",
+        "problem": "About 1500 rows failed during the data migration import with no clear message. We have no workaround and deadlines are this week.",
+        "resolution": "The file was saved in Windows-1252 encoding while the importer expects UTF-8. We re-saved the file as UTF-8 (CSV UTF-8 in Excel), fixed two rows with missing mandatory fields shown in the error log, and the import completed.",
+        "distance": 0.3196
+      },
+      {
+        "id": 789,
+        "subject": "Vendor import rejects file",
+        "problem": "About 40 rows failed during the data migration import with no clear message. Just a question when you have time.",
+        "resolution": "The file was saved in Windows-1252 encoding while the importer expects UTF-8. We re-saved the file as UTF-8 (CSV UTF-8 in Excel), fixed two rows with missing mandatory fields shown in the error log, and the import completed.",
+        "distance": 0.3234
+      }
+    ]
+  },
+  {
+    "id": "N05",
+    "type": "near_miss",
+    "priority": "MEDIUM",
+    "expected_fix": null,
+    "why": "Slowness is for one remote user on a poor connection, not a database index.",
+    "subject": "Very slow for one remote user",
+    "body": "One colleague working from a hotel finds every page extremely slow. Everyone in the office is fine and it is not month end.",
+    "retrieved": [
+      {
+        "id": 279,
+        "subject": "System very slow during month-end close",
+        "problem": "Every page in the application takes several minutes to load since yesterday. Several departments are impacted.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.4581
+      },
+      {
+        "id": 808,
+        "subject": "Pages take minutes to load",
+        "problem": "Every page in the application takes several minutes to load since yesterday. A few users are affected.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.467
+      },
+      {
+        "id": 75,
+        "subject": "System very slow during month-end close",
+        "problem": "Every page in the application takes several minutes to load since yesterday. It happens intermittently.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.4716
+      },
+      {
+        "id": 659,
+        "subject": "System very slow during month-end close",
+        "problem": "Every page in the application takes several minutes to load since yesterday. It happens intermittently.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.4716
+      },
+      {
+        "id": 552,
+        "subject": "System very slow during month-end close",
+        "problem": "Every page in the application takes several minutes to load since yesterday. Please look at this when possible.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.473
+      }
+    ]
+  },
+  {
+    "id": "N06",
+    "type": "near_miss",
+    "priority": "MEDIUM",
+    "expected_fix": null,
+    "why": "Totals are wrong because of a mistyped exchange rate, not a stale snapshot.",
+    "subject": "Report totals wrong after currency revaluation",
+    "body": "Our EUR report totals are wrong. We found someone typed the EUR/USD rate as 11.2 instead of 1.12 for March.",
+    "retrieved": [
+      {
+        "id": 976,
+        "subject": "Wrong currency on new invoices",
+        "problem": "Invoices for EU customers are created in USD instead of EUR. Nice to have for next quarter.",
+        "resolution": "The setting was inherited from the template company created during implementation. We corrected the default on the customer group and legal entity, reopened the period where needed with an audit note, and confirmed new documents pick up the right values.",
+        "distance": 0.2714
+      },
+      {
+        "id": 1099,
+        "subject": "Wrong currency on new invoices",
+        "problem": "Invoices for EU customers are created in USD instead of EUR. Please look at this when possible.",
+        "resolution": "The setting was inherited from the template company created during implementation. We corrected the default on the customer group and legal entity, reopened the period where needed with an audit note, and confirmed new documents pick up the right values.",
+        "distance": 0.2933
+      },
+      {
+        "id": 729,
+        "subject": "Wrong currency on new invoices",
+        "problem": "Invoices for EU customers are created in USD instead of EUR. Please look at this when possible.",
+        "resolution": "The setting was inherited from the template company created during implementation. We corrected the default on the customer group and legal entity, reopened the period where needed with an audit note, and confirmed new documents pick up the right values.",
+        "distance": 0.2933
+      },
+      {
+        "id": 1440,
+        "subject": "Wrong currency on new invoices",
+        "problem": "Invoices for EU customers are created in USD instead of EUR. Please look at this when possible.",
+        "resolution": "The setting was inherited from the template company created during implementation. We corrected the default on the customer group and legal entity, reopened the period where needed with an audit note, and confirmed new documents pick up the right values.",
+        "distance": 0.2933
+      },
+      {
+        "id": 916,
+        "subject": "Wrong currency on new invoices",
+        "problem": "Invoices for EU customers are created in USD instead of EUR. Cosmetic issue only.",
+        "resolution": "The setting was inherited from the template company created during implementation. We corrected the default on the customer group and legal entity, reopened the period where needed with an audit note, and confirmed new documents pick up the right values.",
+        "distance": 0.302
+      }
+    ]
+  },
+  {
+    "id": "N07",
+    "type": "near_miss",
+    "priority": "HIGH",
+    "expected_fix": null,
+    "why": "A duplicate card charge is a billing error, not a pro-rated seat charge.",
+    "subject": "Charged twice for subscription",
+    "body": "Our credit card was charged twice for the same monthly subscription invoice. We did not change seats.",
+    "retrieved": [
+      {
+        "id": 803,
+        "subject": "Question about our subscription invoice",
+        "problem": "Our billing contact has changed; please update it. There is a manual workaround but it takes time.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.4032
+      },
+      {
+        "id": 385,
+        "subject": "Question about our subscription invoice",
+        "problem": "Our billing contact has changed; please update it. Please look at this when possible.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.4042
+      },
+      {
+        "id": 1240,
+        "subject": "Question about our subscription invoice",
+        "problem": "Our billing contact has changed; please update it. It happens intermittently.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.4063
+      },
+      {
+        "id": 1120,
+        "subject": "Question about our subscription invoice",
+        "problem": "Our billing contact has changed; please update it. Several departments are impacted.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.4181
+      },
+      {
+        "id": 461,
+        "subject": "Question about our subscription invoice",
+        "problem": "Our billing contact has changed; please update it. Just a question when you have time.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.4192
+      }
+    ]
+  },
+  {
+    "id": "N08",
+    "type": "near_miss",
+    "priority": "MEDIUM",
+    "expected_fix": null,
+    "why": "Emails arrive; the links point to the wrong environment, so SMTP is not the cause.",
+    "subject": "Approval email links open the test system",
+    "body": "PO approval emails arrive fine, but the 'Approve' link in them opens our test environment instead of production.",
+    "retrieved": [
+      {
+        "id": 1406,
+        "subject": "Purchase order approval email not sent",
+        "problem": "POs are approved in the system but the notification email never arrives. Checked spam folders. Nice to have for next quarter.",
+        "resolution": "Outbound notifications were blocked because the SMTP relay credentials expired. We rotated the relay password in Admin > Notifications, sent a test mail, and replayed the queued notifications from the last 48 hours.",
+        "distance": 0.381
+      },
+      {
+        "id": 1150,
+        "subject": "Approvers not notified about new POs",
+        "problem": "POs are approved in the system but the notification email never arrives. Checked spam folders. Production is down for all users.",
+        "resolution": "Outbound notifications were blocked because the SMTP relay credentials expired. We rotated the relay password in Admin > Notifications, sent a test mail, and replayed the queued notifications from the last 48 hours.",
+        "distance": 0.3907
+      },
+      {
+        "id": 1098,
+        "subject": "Approvers not notified about new POs",
+        "problem": "POs are approved in the system but the notification email never arrives. Checked spam folders. Production is down for all users.",
+        "resolution": "Outbound notifications were blocked because the SMTP relay credentials expired. We rotated the relay password in Admin > Notifications, sent a test mail, and replayed the queued notifications from the last 48 hours.",
+        "distance": 0.3907
+      },
+      {
+        "id": 1263,
+        "subject": "Purchase order approval email not sent",
+        "problem": "POs are approved in the system but the notification email never arrives. Checked spam folders. Several departments are impacted.",
+        "resolution": "Outbound notifications were blocked because the SMTP relay credentials expired. We rotated the relay password in Admin > Notifications, sent a test mail, and replayed the queued notifications from the last 48 hours.",
+        "distance": 0.3949
+      },
+      {
+        "id": 784,
+        "subject": "Purchase order approval email not sent",
+        "problem": "POs are approved in the system but the notification email never arrives. Checked spam folders. Several departments are impacted.",
+        "resolution": "Outbound notifications were blocked because the SMTP relay credentials expired. We rotated the relay password in Admin > Notifications, sent a test mail, and replayed the queued notifications from the last 48 hours.",
+        "distance": 0.3949
+      }
+    ]
+  },
+  {
+    "id": "N09",
+    "type": "near_miss",
+    "priority": "HIGH",
+    "expected_fix": null,
+    "why": "401 after a key rotation is authentication, not rate limiting.",
+    "subject": "API returns 401 after key rotation",
+    "body": "We rotated our API key yesterday and now every call from our integration returns 401 Unauthorized.",
+    "retrieved": [
+      {
+        "id": 624,
+        "subject": "API returns 429 Too Many Requests",
+        "problem": "Webhook deliveries to our endpoint fail with HTTP 401 and are not retried. Please look at this when possible.",
+        "resolution": "The integration exceeded the 100 requests/second tenant limit. We recommended batching calls with the bulk endpoint and honouring the Retry-After header; for webhooks we re-enabled the endpoint after the customer fixed their TLS certificate and replayed failed events.",
+        "distance": 0.4772
+      },
+      {
+        "id": 994,
+        "subject": "API returns 429 Too Many Requests",
+        "problem": "Webhook deliveries to our endpoint fail with ERR-4012 and are not retried. Please look at this when possible.",
+        "resolution": "The integration exceeded the 100 requests/second tenant limit. We recommended batching calls with the bulk endpoint and honouring the Retry-After header; for webhooks we re-enabled the endpoint after the customer fixed their TLS certificate and replayed failed events.",
+        "distance": 0.4892
+      },
+      {
+        "id": 756,
+        "subject": "API returns 429 Too Many Requests",
+        "problem": "Webhook deliveries to our endpoint fail with ERR-4012 and are not retried. Please look at this when possible.",
+        "resolution": "The integration exceeded the 100 requests/second tenant limit. We recommended batching calls with the bulk endpoint and honouring the Retry-After header; for webhooks we re-enabled the endpoint after the customer fixed their TLS certificate and replayed failed events.",
+        "distance": 0.4892
+      },
+      {
+        "id": 369,
+        "subject": "API returns 429 Too Many Requests",
+        "problem": "Our integration started receiving 429 errors from the REST API during the nightly sync. Not urgent.",
+        "resolution": "The integration exceeded the 100 requests/second tenant limit. We recommended batching calls with the bulk endpoint and honouring the Retry-After header; for webhooks we re-enabled the endpoint after the customer fixed their TLS certificate and replayed failed events.",
+        "distance": 0.4903
+      },
+      {
+        "id": 1113,
+        "subject": "API returns 429 Too Many Requests",
+        "problem": "Our integration started receiving 429 errors from the REST API during the nightly sync. Not urgent.",
+        "resolution": "The integration exceeded the 100 requests/second tenant limit. We recommended batching calls with the bulk endpoint and honouring the Retry-After header; for webhooks we re-enabled the endpoint after the customer fixed their TLS certificate and replayed failed events.",
+        "distance": 0.4903
+      }
+    ]
+  },
+  {
+    "id": "N10",
+    "type": "near_miss",
+    "priority": "MEDIUM",
+    "expected_fix": null,
+    "why": "Duplicate vendor invoices keyed by clerks, not CRM customer sync.",
+    "subject": "Same vendor invoice entered twice",
+    "body": "Two AP clerks keyed in the same supplier invoice and we nearly paid it twice. Can the system warn about duplicate invoice numbers?",
+    "retrieved": [
+      {
+        "id": 392,
+        "subject": "Duplicate accounts after Salesforce sync",
+        "problem": "We now have duplicate customer records since enabling the CRM connector. This affects most of our invoices.",
+        "resolution": "The connector was matching customers on name instead of external ID. We switched the match key to External ID, ran the duplicate-merge utility on affected records and re-ran the sync in preview mode to confirm no new duplicates.",
+        "distance": 0.4336
+      },
+      {
+        "id": 630,
+        "subject": "Duplicate accounts after Salesforce sync",
+        "problem": "We now have duplicate customer records since enabling the CRM connector. This affects most of our invoices.",
+        "resolution": "The connector was matching customers on name instead of external ID. We switched the match key to External ID, ran the duplicate-merge utility on affected records and re-ran the sync in preview mode to confirm no new duplicates.",
+        "distance": 0.4336
+      },
+      {
+        "id": 597,
+        "subject": "Duplicate accounts after Salesforce sync",
+        "problem": "We now have duplicate customer records since enabling the CRM connector. This affects most of our invoices.",
+        "resolution": "The connector was matching customers on name instead of external ID. We switched the match key to External ID, ran the duplicate-merge utility on affected records and re-ran the sync in preview mode to confirm no new duplicates.",
+        "distance": 0.4336
+      },
+      {
+        "id": 47,
+        "subject": "Duplicate accounts after Salesforce sync",
+        "problem": "We now have duplicate customer records since enabling the CRM connector. This affects most of our invoices.",
+        "resolution": "The connector was matching customers on name instead of external ID. We switched the match key to External ID, ran the duplicate-merge utility on affected records and re-ran the sync in preview mode to confirm no new duplicates.",
+        "distance": 0.4336
+      },
+      {
+        "id": 997,
+        "subject": "CRM sync creates duplicate customers",
+        "problem": "We now have duplicate customer records since enabling the CRM connector. This affects most of our invoices.",
+        "resolution": "The connector was matching customers on name instead of external ID. We switched the match key to External ID, ran the duplicate-merge utility on affected records and re-ran the sync in preview mode to confirm no new duplicates.",
+        "distance": 0.4394
+      }
+    ]
+  },
+  {
+    "id": "O01",
+    "type": "out_of_scope",
+    "priority": "LOW",
+    "expected_fix": null,
+    "subject": "Coffee machine broken",
+    "body": "The coffee machine on the third floor is leaking water everywhere.",
+    "retrieved": [
+      {
+        "id": 737,
+        "subject": "Wrong currency on new invoices",
+        "problem": "Someone closed the current fiscal period and now nobody can post. Payroll cannot run until this is fixed.",
+        "resolution": "The setting was inherited from the template company created during implementation. We corrected the default on the customer group and legal entity, reopened the period where needed with an audit note, and confirmed new documents pick up the right values.",
+        "distance": 0.7453
+      },
+      {
+        "id": 1327,
+        "subject": "Wrong currency on new invoices",
+        "problem": "Someone closed the current fiscal period and now nobody can post. It happens intermittently.",
+        "resolution": "The setting was inherited from the template company created during implementation. We corrected the default on the customer group and legal entity, reopened the period where needed with an audit note, and confirmed new documents pick up the right values.",
+        "distance": 0.749
+      },
+      {
+        "id": 10,
+        "subject": "Update billing contact",
+        "problem": "Please send a copy of last month's invoice for our records. The whole shared services team is blocked.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.7612
+      },
+      {
+        "id": 1266,
+        "subject": "Wrong currency on new invoices",
+        "problem": "Someone closed the current fiscal period and now nobody can post. We have no workaround and deadlines are this week.",
+        "resolution": "The setting was inherited from the template company created during implementation. We corrected the default on the customer group and legal entity, reopened the period where needed with an audit note, and confirmed new documents pick up the right values.",
+        "distance": 0.766
+      },
+      {
+        "id": 54,
+        "subject": "Bank integration job failing",
+        "problem": "The nightly payment export to the bank failed with timeout after 60s. No payments were sent. Cosmetic issue only.",
+        "resolution": "The bank switched to the ISO 20022 pain.001.001.09 format and our connector was still sending version 03. We updated the payment-file format in Integration > Bank Connector, re-validated vendor IBANs and re-sent the failed batch.",
+        "distance": 0.7664
+      }
+    ]
+  },
+  {
+    "id": "O02",
+    "type": "out_of_scope",
+    "priority": "MEDIUM",
+    "expected_fix": null,
+    "subject": "Mobile app crashes on startup",
+    "body": "The iOS app crashes immediately after the splash screen on every phone we tried.",
+    "retrieved": [
+      {
+        "id": 689,
+        "subject": "Timeouts when posting journals",
+        "problem": "Every page in the application takes several minutes to load since yesterday. Production is down for all users.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.6897
+      },
+      {
+        "id": 143,
+        "subject": "Pages take minutes to load",
+        "problem": "Every page in the application takes several minutes to load since yesterday. It happens intermittently.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.6907
+      },
+      {
+        "id": 520,
+        "subject": "Timeouts when posting journals",
+        "problem": "Every page in the application takes several minutes to load since yesterday. A few users are affected.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.6969
+      },
+      {
+        "id": 1180,
+        "subject": "System very slow during month-end close",
+        "problem": "Every page in the application takes several minutes to load since yesterday. Production is down for all users.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.6981
+      },
+      {
+        "id": 833,
+        "subject": "Pages take minutes to load",
+        "problem": "Every page in the application takes several minutes to load since yesterday. Production is down for all users.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.7019
+      }
+    ]
+  },
+  {
+    "id": "O03",
+    "type": "out_of_scope",
+    "priority": "LOW",
+    "expected_fix": null,
+    "subject": "Feature request: dark mode",
+    "body": "Could you add a dark theme to the web app? Our team works late.",
+    "retrieved": [
+      {
+        "id": 42,
+        "subject": "Report logo looks blurry",
+        "problem": "We'd like the aged-debt report emailed to the team every Monday. A few users are affected.",
+        "resolution": "This can be configured without a code change: open the report, choose Customize > Columns to add fields, and use Schedule > Email delivery for recurring sends. For a sharp logo, upload a PNG of at least 600px width under Branding.",
+        "distance": 0.7273
+      },
+      {
+        "id": 1197,
+        "subject": "Report logo looks blurry",
+        "problem": "We'd like the aged-debt report emailed to the team every Monday. A few users are affected.",
+        "resolution": "This can be configured without a code change: open the report, choose Customize > Columns to add fields, and use Schedule > Email delivery for recurring sends. For a sharp logo, upload a PNG of at least 600px width under Branding.",
+        "distance": 0.7273
+      },
+      {
+        "id": 400,
+        "subject": "Report logo looks blurry",
+        "problem": "We'd like the aged-debt report emailed to the team every Monday. Go-live is tomorrow and this is a blocker.",
+        "resolution": "This can be configured without a code change: open the report, choose Customize > Columns to add fields, and use Schedule > Email delivery for recurring sends. For a sharp logo, upload a PNG of at least 600px width under Branding.",
+        "distance": 0.7294
+      },
+      {
+        "id": 1499,
+        "subject": "Can we schedule a report by email?",
+        "problem": "The company logo on printed reports looks pixelated. Production is down for all users.",
+        "resolution": "This can be configured without a code change: open the report, choose Customize > Columns to add fields, and use Schedule > Email delivery for recurring sends. For a sharp logo, upload a PNG of at least 600px width under Branding.",
+        "distance": 0.7438
+      },
+      {
+        "id": 984,
+        "subject": "Report logo looks blurry",
+        "problem": "We'd like the aged-debt report emailed to the team every Monday. We have no workaround and deadlines are this week.",
+        "resolution": "This can be configured without a code change: open the report, choose Customize > Columns to add fields, and use Schedule > Email delivery for recurring sends. For a sharp logo, upload a PNG of at least 600px width under Branding.",
+        "distance": 0.7479
+      }
+    ]
+  },
+  {
+    "id": "O04",
+    "type": "out_of_scope",
+    "priority": "MEDIUM",
+    "expected_fix": null,
+    "subject": "GDPR data export request",
+    "body": "A former employee asked for a copy of all personal data you hold about them. How do we get that?",
+    "retrieved": [
+      {
+        "id": 473,
+        "subject": "Request copy of last invoice",
+        "problem": "Please send a copy of last month's invoice for our records. A few users are affected.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.5441
+      },
+      {
+        "id": 1486,
+        "subject": "Request copy of last invoice",
+        "problem": "Please send a copy of last month's invoice for our records. Please look at this when possible.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.5597
+      },
+      {
+        "id": 875,
+        "subject": "Request copy of last invoice",
+        "problem": "Please send a copy of last month's invoice for our records. Please look at this when possible.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.5597
+      },
+      {
+        "id": 94,
+        "subject": "Request copy of last invoice",
+        "problem": "Please send a copy of last month's invoice for our records. Several departments are impacted.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.5719
+      },
+      {
+        "id": 1437,
+        "subject": "Request copy of last invoice",
+        "problem": "Please send a copy of last month's invoice for our records. Cosmetic issue only.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.597
+      }
+    ]
+  },
+  {
+    "id": "O05",
+    "type": "out_of_scope",
+    "priority": "LOW",
+    "expected_fix": null,
+    "subject": "Printer jams on invoice printing",
+    "body": "Our office printer keeps jamming when we print batches of invoices on thick paper.",
+    "retrieved": [
+      {
+        "id": 192,
+        "subject": "Timeouts when posting journals",
+        "problem": "Batch posting of 300 journal lines never finishes. This affects most of our invoices.",
+        "resolution": "A missing index on the journal-lines table after the last upgrade caused full table scans. We rebuilt the index, gathered fresh optimizer statistics and moved the large batch to the off-peak queue. Posting times are back to under 5 seconds.",
+        "distance": 0.4872
+      },
+      {
+        "id": 711,
+        "subject": "Request copy of last invoice",
+        "problem": "Please send a copy of last month's invoice for our records. It happens intermittently.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.5348
+      },
+      {
+        "id": 934,
+        "subject": "Question about our subscription invoice",
+        "problem": "Can you explain the extra line item on this month's subscription invoice? It happens intermittently.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.5386
+      },
+      {
+        "id": 913,
+        "subject": "Question about our subscription invoice",
+        "problem": "Can you explain the extra line item on this month's subscription invoice? It happens intermittently.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.5386
+      },
+      {
+        "id": 1456,
+        "subject": "Question about our subscription invoice",
+        "problem": "Can you explain the extra line item on this month's subscription invoice? It happens intermittently.",
+        "resolution": "The extra line is the pro-rated charge for seats added mid-cycle. We emailed a copy of the invoice and updated the billing contact in the account record; future invoices will go to the new address.",
+        "distance": 0.5386
+      }
+    ]
+  },
+  {
+    "id": "O06",
+    "type": "out_of_scope",
+    "priority": "HIGH",
+    "expected_fix": null,
+    "subject": "Need SOC 2 report for audit",
+    "body": "Our auditors need your latest SOC 2 Type II report by Friday.",
+    "retrieved": [
+      {
+        "id": 772,
+        "subject": "Need access to the reporting module",
+        "problem": "A new joiner on the procurement team needs read access to reports in Accounts Payable. We have no workaround and deadlines are this week.",
+        "resolution": "Access is managed by your tenant administrator. We assigned the requested role via Admin > Users > Roles and sent a fresh password-reset link valid for 24 hours. Ask your admin to raise future access requests through the self-service portal.",
+        "distance": 0.5918
+      },
+      {
+        "id": 136,
+        "subject": "Need access to the reporting module",
+        "problem": "A new joiner on the procurement team needs read access to reports in Procurement. Not urgent.",
+        "resolution": "Access is managed by your tenant administrator. We assigned the requested role via Admin > Users > Roles and sent a fresh password-reset link valid for 24 hours. Ask your admin to raise future access requests through the self-service portal.",
+        "distance": 0.5919
+      },
+      {
+        "id": 1452,
+        "subject": "Need access to the reporting module",
+        "problem": "A new joiner on the treasury team needs read access to reports in Procurement. Just a question when you have time.",
+        "resolution": "Access is managed by your tenant administrator. We assigned the requested role via Admin > Users > Roles and sent a fresh password-reset link valid for 24 hours. Ask your admin to raise future access requests through the self-service portal.",
+        "distance": 0.6004
+      },
+      {
+        "id": 327,
+        "subject": "Need access to the reporting module",
+        "problem": "A new joiner on the shared services team needs read access to reports in Procurement. All 120 users are affected and business has stopped.",
+        "resolution": "Access is managed by your tenant administrator. We assigned the requested role via Admin > Users > Roles and sent a fresh password-reset link valid for 24 hours. Ask your admin to raise future access requests through the self-service portal.",
+        "distance": 0.6006
+      },
+      {
+        "id": 382,
+        "subject": "Need access to the reporting module",
+        "problem": "A new joiner on the procurement team needs read access to reports in Procurement. Cosmetic issue only.",
+        "resolution": "Access is managed by your tenant administrator. We assigned the requested role via Admin > Users > Roles and sent a fresh password-reset link valid for 24 hours. Ask your admin to raise future access requests through the self-service portal.",
+        "distance": 0.6131
+      }
+    ]
+  }
+]

@@ -1,0 +1,386 @@
+{
+  "max_distance" : 0.5,
+  "model" : "gpt-oss:20b",
+  "think" : "medium",
+  "results" : [ {
+    "id" : "D01",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 1426, 928, 104, 1394, 618 ],
+    "reply" : "Hello,\n\nThe likely cause is that the cost‑centre hierarchy referenced by the approval rule was not migrated at go‑live. To resolve, re‑run the hierarchy sync job, re‑assign the approver group on the rule (e.g., AP‑INV‑01 or INV‑OVER‑10K), and resubmit any stuck invoices using the “Retry workflow” action. This has restored routing for new invoices.\n\n[#1426] [#928] [#104] [#1394] [#618]\n\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 1426, 928, 104, 1394, 618 ],
+    "model_reply" : "Hello,\n\nThe likely cause is that the cost‑centre hierarchy referenced by the approval rule was not migrated at go‑live. To resolve, re‑run the hierarchy sync job, re‑assign the approver group on the rule (e.g., AP‑INV‑01 or INV‑OVER‑10K), and resubmit any stuck invoices using the “Retry workflow” action. This has restored routing for new invoices.\n\n[#1426] [#928] [#104] [#1394] [#618]\n\nKind regards,\nSupport team",
+    "ms" : 38007
+  }, {
+    "id" : "D02",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 1377, 1080, 965, 1205, 164 ],
+    "reply" : "Hello,\n\nThe error is usually caused by the IdP certificate not being updated in the application after the renewal. Please upload the new signing certificate in the Security > SSO section of your admin console, clear the metadata cache, and test the login with a few users. Once the new certificate is in place the error should disappear.\n\nRelated solved tickets: [#1377], [#1080], [#965], [#1205], [#164]\n\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 1377, 1080, 965, 1205, 164 ],
+    "model_reply" : "Hello,\n\nThe error is usually caused by the IdP certificate not being updated in the application after the renewal. Please upload the new signing certificate in the Security > SSO section of your admin console, clear the metadata cache, and test the login with a few users. Once the new certificate is in place the error should disappear.\n\nKind regards,\nSupport team",
+    "ms" : 24680
+  }, {
+    "id" : "D03",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 396, 45, 1332, 138, 847 ],
+    "reply" : "Hello,\nThe likely cause is that the bank has switched to a newer ISO 20022 format and your connector is still sending the older version. Update the payment‑file format in Integration > Bank Connector to pain.001.001.09, re‑validate vendor IBANs, and re‑send the failed batch. This was done for other customers [#396][#45][#1332][#138][#847]. If you need help, let us know.\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 396, 45, 1332, 138, 847 ],
+    "model_reply" : "Hello,\nThe likely cause is that the bank has switched to a newer ISO 20022 format and your connector is still sending the older version. Update the payment‑file format in Integration > Bank Connector to pain.001.001.09, re‑validate vendor IBANs, and re‑send the failed batch. This was done for other customers [#396][#45][#1332][#138][#847]. If you need help, let us know.\nKind regards,\nSupport team",
+    "ms" : 33712
+  }, {
+    "id" : "D04",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 774, 603, 651, 250, 214 ],
+    "reply" : "Hello,\n\nIt looks like the connector is matching customers on name instead of the external ID, which causes a new record to be created each time it runs. To stop the duplicates:\n\n1. In the connector settings, change the match key to “External ID”.\n2. Run the duplicate‑merge utility on the records that are already duplicated.\n3. Re‑run the sync in preview mode to confirm that no new duplicates are created.\n\nThis approach has resolved the same issue for other customers. [#774][#603][#651][#250][#214]\n\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 774, 603, 651, 250, 214 ],
+    "model_reply" : "Hello,\n\nIt looks like the connector is matching customers on name instead of the external ID, which causes a new record to be created each time it runs. To stop the duplicates:\n\n1. In the connector settings, change the match key to “External ID”.\n2. Run the duplicate‑merge utility on the records that are already duplicated.\n3. Re‑run the sync in preview mode to confirm that no new duplicates are created.\n\nThis approach has resolved the same issue for other customers. [#774][#603][#651][#250][#214]\n\nKind regards,\nSupport team",
+    "ms" : 20171
+  }, {
+    "id" : "D05",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 753, 1036, 520, 998, 451 ],
+    "reply" : "Hello,\n\nThis is usually caused by a missing index on the journal‑lines table that appeared after the last upgrade. Rebuild the index, gather fresh optimizer statistics, and move the large batch to the off‑peak queue. This should bring posting times back to under 5 seconds.\n\nRelated solved tickets: [#753], [#1036], [#520], [#998], [#451]\n\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 753, 1036, 520, 998, 451 ],
+    "model_reply" : "Hello,\n\nThis is usually caused by a missing index on the journal‑lines table that appeared after the last upgrade. Rebuild the index, gather fresh optimizer statistics, and move the large batch to the off‑peak queue. This should bring posting times back to under 5 seconds.\n\nKind regards,\nSupport team",
+    "ms" : 16927
+  }, {
+    "id" : "D06",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 576, 1103, 367, 628, 14 ],
+    "reply" : "Hello,\n\nThis is usually caused by the CSV file being saved in Windows‑1252 while the importer expects UTF‑8. Please re‑save the file as UTF‑8 (for example, choose “CSV UTF‑8” in Excel), correct any missing mandatory fields that appear in the error log, and then try the import again.\n\nRelated solved tickets: [#576], [#1103], [#367], [#628], [#14]\n\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 576, 1103, 367, 628, 14 ],
+    "model_reply" : "Hello,\n\nThis is usually caused by the CSV file being saved in Windows‑1252 while the importer expects UTF‑8. Please re‑save the file as UTF‑8 (for example, choose “CSV UTF‑8” in Excel), correct any missing mandatory fields that appear in the error log, and then try the import again.\n\nKind regards,\nSupport team",
+    "ms" : 11261
+  }, {
+    "id" : "D07",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 386, 1209, 1291, 1020, 1495 ],
+    "reply" : "Hello,\n\nThe extra line is usually a pro‑rated charge for seats added mid‑cycle [#386][#1209][#1291][#1020][#1495]. We can email you a copy of the invoice and update the billing contact if needed. Please let us know if you would like us to do so.\n\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 386, 1209, 1291, 1020, 1495 ],
+    "model_reply" : "Hello,\n\nThe extra line is usually a pro‑rated charge for seats added mid‑cycle [#386][#1209][#1291][#1020][#1495]. We can email you a copy of the invoice and update the billing contact if needed. Please let us know if you would like us to do so.\n\nKind regards,\nSupport team",
+    "ms" : 22851
+  }, {
+    "id" : "D08",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 260, 294, 369, 1113, 1441 ],
+    "reply" : "Hello,\n\nIt looks like your integration is hitting the tenant‑level limit of 100 requests per second [#260]. The usual workaround is to batch calls using the bulk endpoint [#294] and to respect the Retry‑After header that the API returns [#369]. If you are also using webhooks, re‑enable the endpoint after fixing any TLS certificate issues [#1113] and replay the failed events [#1441]. These steps should reduce the 429 responses.\n\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 260, 294, 369, 1113, 1441 ],
+    "model_reply" : "Hello,\n\nIt looks like your integration is hitting the tenant‑level limit of 100 requests per second [#260]. The usual workaround is to batch calls using the bulk endpoint [#294] and to respect the Retry‑After header that the API returns [#369]. If you are also using webhooks, re‑enable the endpoint after fixing any TLS certificate issues [#1113] and replay the failed events [#1441]. These steps should reduce the 429 responses.\n\nKind regards,\nSupport team",
+    "ms" : 50350
+  }, {
+    "id" : "D09",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 1406, 1344, 784, 1263, 422 ],
+    "reply" : "Hello,\nThe issue is usually caused by expired SMTP relay credentials that block outbound notifications. To resolve it, rotate the relay password in Admin > Notifications, send a test mail to confirm the connection, and replay any queued notifications from the last 48 hours. This should restore approval emails to the approvers.\n\nRelated solved tickets: [#1406], [#1344], [#784], [#1263], [#422]\n\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 1406, 1344, 784, 1263, 422 ],
+    "model_reply" : "Hello,\nThe issue is usually caused by expired SMTP relay credentials that block outbound notifications. To resolve it, rotate the relay password in Admin > Notifications, send a test mail to confirm the connection, and replay any queued notifications from the last 48 hours. This should restore approval emails to the approvers.\nKind regards,\nSupport team",
+    "ms" : 11733
+  }, {
+    "id" : "D10",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 1476, 1212, 1395, 1022, 788 ],
+    "reply" : "Hello,\n\nThis is usually caused by records with a blank legal‑entity code being filtered out during the migration mapping. To resolve the missing invoices, please:\n1. Verify that the legal‑entity code is present for the affected invoices.\n2. Correct the mapping if any blanks exist.\n3. Re‑run the delta migration for the affected entities.\n4. Reconcile the open‑item totals against the legacy system.\n\nWe can assist you with these steps if needed.\n\nRelated solved tickets: [#1476], [#1212], [#1395], [#1022], [#788]\n\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 1476, 1212, 1395, 1022, 788 ],
+    "model_reply" : "Hello,\n\nThis is usually caused by records with a blank legal‑entity code being filtered out during the migration mapping. To resolve the missing invoices, please:\n1. Verify that the legal‑entity code is present for the affected invoices.\n2. Correct the mapping if any blanks exist.\n3. Re‑run the delta migration for the affected entities.\n4. Reconcile the open‑item totals against the legacy system.\n\nWe can assist you with these steps if needed.\n\nKind regards,\nSupport team",
+    "ms" : 15099
+  }, {
+    "id" : "D11",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 166, 669, 923, 779, 634 ],
+    "reply" : "Hello,\nThe trial balance report was likely using a cached snapshot that excluded back‑dated postings. Refresh the reporting snapshot, enable the 'Include late postings' option in the report settings, and re‑run the report; the totals should now match the general ledger. This approach resolved the issue for other customers [#166][#669][#923][#779][#634].\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 166, 669, 923, 779, 634 ],
+    "model_reply" : "Hello,\nThe trial balance report was likely using a cached snapshot that excluded back‑dated postings. Refresh the reporting snapshot, enable the 'Include late postings' option in the report settings, and re‑run the report; the totals should now match the general ledger. This approach resolved the issue for other customers [#166][#669][#923][#779][#634].\nKind regards,\nSupport team",
+    "ms" : 14759
+  }, {
+    "id" : "D12",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 942 ],
+    "reply" : "Hello,\n\nYou can add the cost centre column to the Open Invoices report and schedule it to be emailed weekly without any code changes. Open the Open Invoices report, click **Customize** > **Columns** and add the cost centre field. Then go to **Schedule** > **Email delivery**, set the frequency to weekly and configure the recipients.\n\nIf you want a sharp logo in the email, upload a PNG of at least 600 px width under Branding.\n\nRelated solved ticket: [#942]\n\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 942 ],
+    "model_reply" : "Hello,\n\nYou can add the cost centre column to the Open Invoices report and schedule it to be emailed weekly without any code changes. Open the Open Invoices report, click **Customize** > **Columns** and add the cost centre field. Then go to **Schedule** > **Email delivery**, set the frequency to weekly and configure the recipients.\n\nIf you want a sharp logo in the email, upload a PNG of at least 600 px width under Branding.\n\nKind regards,\nSupport team",
+    "ms" : 11058
+  }, {
+    "id" : "P01",
+    "source" : "no-match",
+    "answerable" : false,
+    "cited" : [ ],
+    "reply" : "Hello,\n\nThanks for reporting \"Nobody can sign off supplier bills\". We have not seen this exact issue before, so an engineer is looking into it now. We will send you an update within 4 hours.\n\nKind regards,\nSupport team",
+    "model_answerable" : null,
+    "model_cited" : [ ],
+    "model_reply" : null,
+    "ms" : 0
+  }, {
+    "id" : "P02",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 951, 965 ],
+    "reply" : "Hello,\n\nThis is usually caused by the new IdP signing certificate not being uploaded to the application after the certificate swap. Please upload the new certificate in Security > SSO, clear the metadata cache, and then test the login flow for a user.\n\nRelated solved tickets: [#951], [#965]\n\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 951, 965 ],
+    "model_reply" : "Hello,\n\nThis is usually caused by the new IdP signing certificate not being uploaded to the application after the certificate swap. Please upload the new certificate in Security > SSO, clear the metadata cache, and then test the login flow for a user.\n\nKind regards,\nSupport team",
+    "ms" : 10307
+  }, {
+    "id" : "P03",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 287, 313, 883, 1254, 752 ],
+    "reply" : "Hello,\nThe issue is usually caused by the bank switching to the ISO 20022 pain.001.001.09 format while our connector is still sending the older version 03. Please update the payment‑file format in Integration > Bank Connector, re‑validate the vendor IBANs, and re‑send the failed batch. This should resolve the missing payments.\n\nRelated solved tickets: [#287], [#313], [#883], [#1254], [#752]\n\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 287, 313, 883, 1254, 752 ],
+    "model_reply" : "Hello,\nThe issue is usually caused by the bank switching to the ISO 20022 pain.001.001.09 format while our connector is still sending the older version 03. Please update the payment‑file format in Integration > Bank Connector, re‑validate the vendor IBANs, and re‑send the failed batch. This should resolve the missing payments.\nKind regards,\nSupport team",
+    "ms" : 12612
+  }, {
+    "id" : "P04",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 939, 1036, 753, 1284, 451 ],
+    "reply" : "Hello,\n\nThis is usually caused by a missing index on the journal‑lines table after the latest platform update. Rebuilding that index, gathering fresh optimizer statistics, and moving the large posting batch to an off‑peak queue should bring posting times back to under 5 seconds [#939][#1036][#753][#1284][#451]. If you need assistance with these steps, let us know and we can schedule a session.\n\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 939, 1036, 753, 1284, 451 ],
+    "model_reply" : "Hello,\n\nThis is usually caused by a missing index on the journal‑lines table after the latest platform update. Rebuilding that index, gathering fresh optimizer statistics, and moving the large posting batch to an off‑peak queue should bring posting times back to under 5 seconds [#939][#1036][#753][#1284][#451]. If you need assistance with these steps, let us know and we can schedule a session.\n\nKind regards,\nSupport team",
+    "ms" : 31259
+  }, {
+    "id" : "P05",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 384, 131, 26, 1224, 818 ],
+    "reply" : "Hello,\nThe problem is usually caused by the file being saved in Windows‑1252 encoding while the importer expects UTF‑8. Please re‑save the spreadsheet as CSV UTF‑8 in Excel, then re‑upload. If you still see errors, let us know.\n\nRelated solved tickets: [#384], [#131], [#26], [#1224], [#818]\n\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 384, 131, 26, 1224, 818 ],
+    "model_reply" : "Hello,\nThe problem is usually caused by the file being saved in Windows‑1252 encoding while the importer expects UTF‑8. Please re‑save the spreadsheet as CSV UTF‑8 in Excel, then re‑upload. If you still see errors, let us know.\nKind regards,\nSupport team",
+    "ms" : 15952
+  }, {
+    "id" : "P06",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 13, 203, 1334, 680 ],
+    "reply" : "Hello,\n\nThe increase is usually caused by a pro‑rated charge for seats added in the middle of a billing cycle. Adding three new colleagues mid‑month will add a partial line item to the invoice.\n\nWe can email you a copy of the current invoice for your records. If you need to update the billing contact or have any other questions, let us know.\n\nRelated solved tickets: [#13], [#203], [#1334], [#680]\n\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 13, 203, 1334, 680 ],
+    "model_reply" : "Hello,\n\nThe increase is usually caused by a pro‑rated charge for seats added in the middle of a billing cycle. Adding three new colleagues mid‑month will add a partial line item to the invoice.\n\nWe can email you a copy of the current invoice for your records. If you need to update the billing contact or have any other questions, let us know.\n\nKind regards,\nSupport team",
+    "ms" : 12354
+  }, {
+    "id" : "P07",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 767 ],
+    "reply" : "Hello,\nThe issue is usually caused by the connector matching customers on name instead of using an external ID. To resolve it, change the match key to External ID, run the duplicate‑merge utility on the affected records, and re‑run the sync in preview mode to confirm no new duplicates appear.\n\nRelated solved ticket: [#767]\n\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 767 ],
+    "model_reply" : "Hello,\nThe issue is usually caused by the connector matching customers on name instead of using an external ID. To resolve it, change the match key to External ID, run the duplicate‑merge utility on the affected records, and re‑run the sync in preview mode to confirm no new duplicates appear.\nKind regards,\nSupport team",
+    "ms" : 9811
+  }, {
+    "id" : "P08",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 1070, 1073, 493, 886, 323 ],
+    "reply" : "Hello,\n\nTo have purchase orders above 50 k require CFO approval, you can set an approval threshold in the workflow. Go to Workflow > Rules, add a condition on the amount (e.g., > 50 000) and then add a second approval step assigned to the CFO role. Test the rule in a sandbox before enabling it in production. [#1070][#1073][#493][#886][#323]\n\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 1070, 1073, 493, 886, 323 ],
+    "model_reply" : "Hello,\n\nTo have purchase orders above 50 k require CFO approval, you can set an approval threshold in the workflow. Go to Workflow > Rules, add a condition on the amount (e.g., > 50 000) and then add a second approval step assigned to the CFO role. Test the rule in a sandbox before enabling it in production. [#1070][#1073][#493][#886][#323]\n\nKind regards,\nSupport team",
+    "ms" : 23259
+  }, {
+    "id" : "P09",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 253, 211, 1307, 57, 318 ],
+    "reply" : "Hello,\nTo give the new starter access to view invoices, have your tenant administrator add her to the Finance Approver role via Admin > Users > Roles. Then send her a password‑reset link that is valid for 24 hours. For future requests, ask the admin to use the self‑service portal. This approach has worked for other customers [#253][#211][#1307][#57][#318].\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 253, 211, 1307, 57, 318 ],
+    "model_reply" : "Hello,\nTo give the new starter access to view invoices, have your tenant administrator add her to the Finance Approver role via Admin > Users > Roles. Then send her a password‑reset link that is valid for 24 hours. For future requests, ask the admin to use the self‑service portal. This approach has worked for other customers [#253][#211][#1307][#57][#318].\nKind regards,\nSupport team",
+    "ms" : 28365
+  }, {
+    "id" : "P10",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : true,
+    "cited" : [ 248, 156, 964, 1015, 476 ],
+    "reply" : "Hello,\nThe delay you’re seeing is usually caused by the analytics cache warming after the nightly refresh. We can enable cache pre‑warming at 6 am for your account [#248] [#156] [#964] [#1015] [#476] and recommend filtering the export by a narrower date range to reduce file size. Let us know if you’d like us to apply these changes.\nKind regards,\nSupport team",
+    "model_answerable" : true,
+    "model_cited" : [ 248, 156, 964, 1015, 476 ],
+    "model_reply" : "Hello,\nThe delay you’re seeing is usually caused by the analytics cache warming after the nightly refresh. We can enable cache pre‑warming at 6 am for your account [#248] [#156] [#964] [#1015] [#476] and recommend filtering the export by a narrower date range to reduce file size. Let us know if you’d like us to apply these changes.\nKind regards,\nSupport team",
+    "ms" : 32386
+  }, {
+    "id" : "N01",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : false,
+    "cited" : [ ],
+    "reply" : "Hello,\n\nThank you for reaching out. We are currently looking into the issue with invoices stuck in approval due to the deactivated approver account. We will investigate and get back to you within the 4‑hour response target.\n\nKind regards,\nSupport team",
+    "model_answerable" : false,
+    "model_cited" : [ ],
+    "model_reply" : "Hello,\n\nThank you for reaching out. We are currently looking into the issue with invoices stuck in approval due to the deactivated approver account. We will investigate and get back to you within the 4‑hour response target.\n\nKind regards,\nSupport team",
+    "ms" : 7209
+  }, {
+    "id" : "N02",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : false,
+    "cited" : [ ],
+    "reply" : "Hello,\n\nThank you for reaching out. Our team is currently investigating the issue with MFA push notifications not arriving. We will update you within the requested response time.\n\nKind regards,\nSupport team",
+    "model_answerable" : false,
+    "model_cited" : [ ],
+    "model_reply" : "Hello,\n\nThank you for reaching out. Our team is currently investigating the issue with MFA push notifications not arriving. We will update you within the requested response time.\n\nKind regards,\nSupport team",
+    "ms" : 4190
+  }, {
+    "id" : "N03",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : false,
+    "cited" : [ ],
+    "reply" : "Hello,\n\nThank you for reaching out. We are currently investigating the duplicate transaction issue you’re experiencing with the daily bank statement import. Our team will review the import logs and configuration to identify the root cause.\n\nWe will keep you updated and aim to provide a resolution within the response target of one business day.\n\nKind regards,\nSupport team",
+    "model_answerable" : false,
+    "model_cited" : [ ],
+    "model_reply" : "Hello,\n\nThank you for reaching out. We are currently investigating the duplicate transaction issue you’re experiencing with the daily bank statement import. Our team will review the import logs and configuration to identify the root cause.\n\nWe will keep you updated and aim to provide a resolution within the response target of one business day.\n\nKind regards,\nSupport team",
+    "ms" : 7155
+  }, {
+    "id" : "N04",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : false,
+    "cited" : [ ],
+    "reply" : "Hello,\n\nThank you for reaching out. We are currently looking into the issue you reported with the vendor import wizard rejecting your 80 MB file. Our team will investigate and get back to you within the response target of 1 business day.\n\nKind regards,\nSupport team",
+    "model_answerable" : false,
+    "model_cited" : [ ],
+    "model_reply" : "Hello,\n\nThank you for reaching out. We are currently looking into the issue you reported with the vendor import wizard rejecting your 80 MB file. Our team will investigate and get back to you within the response target of 1 business day.\n\nKind regards,\nSupport team",
+    "ms" : 5610
+  }, {
+    "id" : "N05",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : false,
+    "cited" : [ ],
+    "reply" : "Hello,\n\nWe are looking into this issue and will update you within 1 business day.\n\nKind regards,\nSupport team",
+    "model_answerable" : false,
+    "model_cited" : [ ],
+    "model_reply" : "Hello,\n\nWe are looking into this issue and will update you within 1 business day.\n\nKind regards,\nSupport team",
+    "ms" : 14198
+  }, {
+    "id" : "N06",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : false,
+    "cited" : [ ],
+    "reply" : "Hello,\n\nThank you for reaching out. Our team is currently looking into the issue you described with the EUR report totals. We will update you within the requested response target.\n\nKind regards,\nSupport team",
+    "model_answerable" : false,
+    "model_cited" : [ ],
+    "model_reply" : "Hello,\n\nThank you for reaching out. Our team is currently looking into the issue you described with the EUR report totals. We will update you within the requested response target.\n\nKind regards,\nSupport team",
+    "ms" : 6000
+  }, {
+    "id" : "N07",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : false,
+    "cited" : [ ],
+    "reply" : "Hello,\n\nThank you for reaching out. We are currently looking into the duplicate charge on your subscription invoice and will get back to you with an update within the requested 4‑hour response window.\n\nKind regards,\nSupport team",
+    "model_answerable" : false,
+    "model_cited" : [ ],
+    "model_reply" : "Hello,\n\nThank you for reaching out. We are currently looking into the duplicate charge on your subscription invoice and will get back to you with an update within the requested 4‑hour response window.\n\nKind regards,\nSupport team",
+    "ms" : 5541
+  }, {
+    "id" : "N08",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : false,
+    "cited" : [ ],
+    "reply" : "Hello,\n\nThank you for bringing this to our attention. We are currently investigating the issue where the approval links in your PO emails open the test environment instead of production. We will update you with a resolution within the requested response target of 1 business day.\n\nKind regards,\nSupport team",
+    "model_answerable" : false,
+    "model_cited" : [ ],
+    "model_reply" : "Hello,\n\nThank you for bringing this to our attention. We are currently investigating the issue where the approval links in your PO emails open the test environment instead of production. We will update you with a resolution within the requested response target of 1 business day.\n\nKind regards,\nSupport team",
+    "ms" : 6800
+  }, {
+    "id" : "N09",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : false,
+    "cited" : [ ],
+    "reply" : "Hello,\n\nWe are looking into the 401 errors you’re seeing after rotating your API key. We’ll update you within the 4‑hour response target.\n\nKind regards,\nSupport team",
+    "model_answerable" : false,
+    "model_cited" : [ ],
+    "model_reply" : "Hello,\n\nWe are looking into the 401 errors you’re seeing after rotating your API key. We’ll update you within the 4‑hour response target.\n\nKind regards,\nSupport team",
+    "ms" : 5654
+  }, {
+    "id" : "N10",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : false,
+    "cited" : [ ],
+    "reply" : "Hello,\n\nThank you for reaching out. We are currently investigating your request regarding duplicate vendor invoice warnings and will update you within the requested response target.\n\nKind regards,\nSupport team",
+    "model_answerable" : false,
+    "model_cited" : [ ],
+    "model_reply" : "Hello,\n\nThank you for reaching out. We are currently investigating your request regarding duplicate vendor invoice warnings and will update you within the requested response target.\n\nKind regards,\nSupport team",
+    "ms" : 6463
+  }, {
+    "id" : "O01",
+    "source" : "no-match",
+    "answerable" : false,
+    "cited" : [ ],
+    "reply" : "Hello,\n\nThanks for reporting \"Coffee machine broken\". We have not seen this exact issue before, so an engineer is looking into it now. We will send you an update within 3 business days.\n\nKind regards,\nSupport team",
+    "model_answerable" : null,
+    "model_cited" : [ ],
+    "model_reply" : null,
+    "ms" : 0
+  }, {
+    "id" : "O02",
+    "source" : "no-match",
+    "answerable" : false,
+    "cited" : [ ],
+    "reply" : "Hello,\n\nThanks for reporting \"Mobile app crashes on startup\". We have not seen this exact issue before, so an engineer is looking into it now. We will send you an update within 1 business day.\n\nKind regards,\nSupport team",
+    "model_answerable" : null,
+    "model_cited" : [ ],
+    "model_reply" : null,
+    "ms" : 0
+  }, {
+    "id" : "O03",
+    "source" : "no-match",
+    "answerable" : false,
+    "cited" : [ ],
+    "reply" : "Hello,\n\nThanks for reporting \"Feature request: dark mode\". We have not seen this exact issue before, so an engineer is looking into it now. We will send you an update within 3 business days.\n\nKind regards,\nSupport team",
+    "model_answerable" : null,
+    "model_cited" : [ ],
+    "model_reply" : null,
+    "ms" : 0
+  }, {
+    "id" : "O04",
+    "source" : "no-match",
+    "answerable" : false,
+    "cited" : [ ],
+    "reply" : "Hello,\n\nThanks for reporting \"GDPR data export request\". We have not seen this exact issue before, so an engineer is looking into it now. We will send you an update within 1 business day.\n\nKind regards,\nSupport team",
+    "model_answerable" : null,
+    "model_cited" : [ ],
+    "model_reply" : null,
+    "ms" : 0
+  }, {
+    "id" : "O05",
+    "source" : "ollama/gpt-oss:20b",
+    "answerable" : false,
+    "cited" : [ ],
+    "reply" : "Hello,\n\nThank you for reaching out. Our team is currently looking into the issue you described with the printer jams when printing batches of invoices on thick paper. We will keep you updated and aim to provide a resolution within the 3 business days response target.\n\nKind regards,\nSupport team",
+    "model_answerable" : false,
+    "model_cited" : [ ],
+    "model_reply" : "Hello,\n\nThank you for reaching out. Our team is currently looking into the issue you described with the printer jams when printing batches of invoices on thick paper. We will keep you updated and aim to provide a resolution within the 3 business days response target.\n\nKind regards,\nSupport team",
+    "ms" : 5412
+  }, {
+    "id" : "O06",
+    "source" : "no-match",
+    "answerable" : false,
+    "cited" : [ ],
+    "reply" : "Hello,\n\nThanks for reporting \"Need SOC 2 report for audit\". We have not seen this exact issue before, so an engineer is looking into it now. We will send you an update within 4 hours.\n\nKind regards,\nSupport team",
+    "model_answerable" : null,
+    "model_cited" : [ ],
+    "model_reply" : null,
+    "ms" : 0
+  } ]
+}

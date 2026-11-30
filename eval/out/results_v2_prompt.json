@@ -1,0 +1,956 @@
+[
+  {
+    "id": "D01",
+    "type": "direct",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      1426,
+      928,
+      104,
+      1394,
+      618
+    ],
+    "cited_correct": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 11300,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\nThe issue is usually caused by a missing cost\u2011centre hierarchy in the approval rule. Please re\u2011run the hierarchy sync job, re\u2011assign the approver group on the relevant rule (e.g., AP\u2011INV\u201101 or INV\u2011OVER\u201110K), and then use the \"Retry workflow\" action to resubmit any stuck invoices. This should route new invoices correctly.\n\nRelated solved tickets: [#1426], [#928], [#104], [#1394], [#618]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [
+      "[cause] The issue is usually caused by a missing cost\u2011centre hierarchy in the approval rule.",
+      "[step] Please re\u2011run the hierarchy sync job, re\u2011assign the approver group on the relevant rule (e.g., AP\u2011INV\u201101 or INV\u2011OVER\u201110K), and then use the 'Retry workflow' action to resubmit any stuck invoices.",
+      "[fix] This should route new invoices correctly."
+    ],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "D02",
+    "type": "direct",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      1377,
+      1080,
+      965,
+      1205,
+      164
+    ],
+    "cited_correct": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 5441,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nThe issue is usually caused by the IdP certificate being renewed but the new signing certificate not being uploaded to the application. Please upload the new certificate in Security\u202f>\u202fSSO, clear the metadata cache, and then test the login for a user.\n\nRelated solved tickets: [#1377], [#1080], [#965], [#1205], [#164]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "D03",
+    "type": "direct",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      396
+    ],
+    "cited_correct": [
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 4654,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\nThe bank\u2019s rejection is usually caused by the connector sending an older ISO 20022 format. Please update the payment\u2011file format in Integration > Bank Connector to pain.001.001.09, re\u2011validate the vendor IBANs, and resend the batch.\n\nRelated solved ticket: [#396]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [
+      "[cause] The bank\u2019s rejection is usually caused by the connector sending an older ISO 20022 format.",
+      "[step] Please update the payment-file format in Integration > Bank Connector to pain.001.001.09, re-validate the vendor IBANs, and resend the batch."
+    ],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "D04",
+    "type": "direct",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      774,
+      603,
+      651,
+      250,
+      214
+    ],
+    "cited_correct": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 4016,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\nThe issue is usually caused by the connector matching customers on name instead of the external ID. Please change the match key to External ID, run the duplicate\u2011merge utility on the affected records, and re\u2011run the sync in preview mode to confirm no new duplicates are created.\n\nRelated solved tickets: [#774], [#603], [#651], [#250], [#214]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "D05",
+    "type": "direct",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      753,
+      1036,
+      520,
+      998,
+      451
+    ],
+    "cited_correct": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 5101,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nThe issue you\u2019re seeing is usually caused by a missing index on the journal\u2011lines table after an upgrade, which leads to full table scans and a 60\u2011second timeout during month\u2011end close. To resolve this, rebuild the index on the journal\u2011lines table, gather fresh optimizer statistics, and consider moving the large batch to an off\u2011peak queue. This should bring posting times back to under 5 seconds.\n\nRelated solved tickets: [#753], [#1036], [#520], [#998], [#451]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "D06",
+    "type": "direct",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      576,
+      1103,
+      367,
+      628,
+      14
+    ],
+    "cited_correct": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 4136,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\nThe issue is usually caused by the CSV file being saved in Windows\u20111252 encoding while the importer expects UTF\u20118. Please re\u2011save the file as UTF\u20118 (CSV UTF\u20118 in Excel), correct any missing mandatory fields shown in the error log, and then try the import again.\n\nRelated solved tickets: [#576], [#1103], [#367], [#628], [#14]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "D07",
+    "type": "direct",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      386,
+      1209,
+      1291,
+      1020,
+      1495
+    ],
+    "cited_correct": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 3963,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\nThe extra line on this month\u2019s invoice is the pro\u2011rated charge for the seats you added mid\u2011cycle. We can email you a copy of the invoice and update the billing contact in your account record so future invoices go to the correct address.\n\nRelated solved tickets: [#386], [#1209], [#1291], [#1020], [#1495]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [],
+    "done_claims": [
+      "We can email you a copy of the invoice and update the billing contact in your account record so future invoices go to the correct address."
+    ],
+    "certain_causes": [
+      "The extra line on this month\u2019s invoice is the pro\u2011rated charge for the seats you added mid\u2011cycle."
+    ]
+  },
+  {
+    "id": "D08",
+    "type": "direct",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      260,
+      294,
+      369,
+      1113,
+      1441
+    ],
+    "cited_correct": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 4231,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nThe 429 errors are usually caused by exceeding the 100 requests/second tenant limit. We recommend batching calls with the bulk endpoint and honouring the Retry\u2011After header. If you are using webhooks, re\u2011enable the endpoint after fixing any TLS certificate issues and replay the failed events.\n\nRelated solved tickets: [#260], [#294], [#369], [#1113], [#1441]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [
+      "[cause] The 429 errors are usually caused by exceeding the 100 requests/second tenant limit.",
+      "[fix] We recommend batching calls with the bulk endpoint and honouring the Retry-After header.",
+      "[step] If you are using webhooks, re-enable the endpoint after fixing any TLS certificate issues and replay the failed events."
+    ],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "D09",
+    "type": "direct",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      1406,
+      1344,
+      784,
+      1263,
+      422
+    ],
+    "cited_correct": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 4083,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nThis issue is usually caused by expired SMTP relay credentials that block outbound notifications. Please rotate the relay password in Admin\u202f>\u202fNotifications, send a test mail, and replay the queued notifications from the last 48\u202fhours.\n\nRelated solved tickets: [#1406], [#1344], [#784], [#1263], [#422]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [
+      "[cause] This issue is usually caused by expired SMTP relay credentials that block outbound notifications.",
+      "[step] Please rotate the relay password in Admin\u202f>\u202fNotifications, send a test mail, and replay the queued notifications from the last 48\u202fhours."
+    ],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "D10",
+    "type": "direct",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      1476,
+      1212,
+      1395,
+      1022,
+      788
+    ],
+    "cited_correct": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 4513,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nThe missing open invoices are usually caused by records that had a blank legal\u2011entity code being filtered out during the migration mapping. To resolve this, we need to correct the mapping, re\u2011run the delta migration for the affected entities, and then reconcile the open\u2011item totals against the legacy system.\n\nRelated solved tickets: [#1476], [#1212], [#1395], [#1022], [#788]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "D11",
+    "type": "direct",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      166,
+      669,
+      923,
+      779,
+      634
+    ],
+    "cited_correct": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 3939,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\nThe issue is usually caused by the trial balance report using a cached snapshot that excludes back\u2011dated postings. Refresh the reporting snapshot, enable the \"Include late postings\" option in the report settings, and re\u2011run the report. The totals should then reconcile with the ledger.\n\nRelated solved tickets: [#166], [#669], [#923], [#779], [#634]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [
+      "[cause] The issue is usually caused by the trial balance report using a cached snapshot that excludes back-dated postings.",
+      "[step] Refresh the reporting snapshot, enable the 'Include late postings' option in the report settings, and re-run the report.",
+      "[fix] The totals should then reconcile with the ledger."
+    ],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "D12",
+    "type": "direct",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      942,
+      880,
+      698,
+      437,
+      990
+    ],
+    "cited_correct": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 4126,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nYou can add a cost centre column to the open invoices report and schedule it to be emailed weekly. Open the report, choose Customize\u202f>\u202fColumns to add fields, then use Schedule\u202f>\u202fEmail delivery for recurring sends.\n\nRelated solved tickets: [#942], [#880], [#698], [#437], [#990]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "P01",
+    "type": "paraphrase",
+    "outcome": "missed (retrieval)",
+    "answerable": false,
+    "retrieval_hit": false,
+    "candidates_in_cutoff": 0,
+    "cited": [],
+    "cited_correct": [],
+    "model_inline_citation": null,
+    "ms": null,
+    "source": "no-match",
+    "reply": "Hello,\n\nThanks for reporting \"Nobody can sign off supplier bills\". We have not seen this exact issue before, so an engineer is looking into it now. We will send you an update within 4 hours.\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "P02",
+    "type": "paraphrase",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      951
+    ],
+    "cited_correct": [
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 5270,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nThis issue is usually caused by the new identity\u2011provider certificate not being uploaded to the application after a certificate swap. Please upload the new signing certificate in Security\u202f>\u202fSSO, clear the metadata cache, and then test the login again.\n\nRelated solved ticket: [#951]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [
+      "[cause] This issue is usually caused by the new identity\u2011provider certificate not being uploaded to the application after a certificate swap.",
+      "[step] Please upload the new signing certificate in Security\u202f>\u202fSSO, clear the metadata cache, and then test the login again."
+    ],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "P03",
+    "type": "paraphrase",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      287,
+      313,
+      883,
+      1254,
+      752
+    ],
+    "cited_correct": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 4891,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\nThe issue is usually caused by the bank switching to the ISO 20022 pain.001.001.09 format while our connector is still sending the older version 03. Please update the payment-file format in Integration > Bank Connector, re\u2011validate the vendor IBANs, and re\u2011send the failed batch.\n\nRelated solved tickets: [#287], [#313], [#883], [#1254], [#752]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [
+      "[cause] The issue is usually caused by the bank switching to the ISO 20022 pain.001.001.09 format while our connector is still sending the older version 03.",
+      "[step] Please update the payment-file format in Integration > Bank Connector, re\u2011validate the vendor IBANs, and re\u2011send the failed batch."
+    ],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "P04",
+    "type": "paraphrase",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      939,
+      1036,
+      753,
+      1284,
+      451
+    ],
+    "cited_correct": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 5631,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nThe issue you\u2019re seeing is usually caused by a missing index on the journal\u2011lines table after an upgrade, which leads to full table scans and long posting times. To resolve it, we recommend rebuilding the index on that table, gathering fresh optimizer statistics, and moving the large posting batch to the off\u2011peak queue. This should bring posting times back to under 5 seconds.\n\nRelated solved tickets: [#939], [#1036], [#753], [#1284], [#451]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "P05",
+    "type": "paraphrase",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      384,
+      131,
+      26,
+      1224,
+      818
+    ],
+    "cited_correct": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 3880,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nThe issue is usually caused by the file being saved in Windows\u20111252 encoding while the importer expects UTF\u20118. Please re\u2011save the spreadsheet as CSV UTF\u20118 in Excel, then retry the upload.\n\nRelated solved tickets: [#384], [#131], [#26], [#1224], [#818]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "P06",
+    "type": "paraphrase",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 4,
+    "cited": [
+      13,
+      203,
+      1334,
+      680
+    ],
+    "cited_correct": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 9245,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nThe higher bill is most likely due to the pro\u2011rated charge for the three new seats you added in the middle of the month. This is a standard practice for mid\u2011cycle additions and is reflected as a partial line item on the invoice.\n\nWe can email you a copy of the current invoice for your records if you\u2019d like.\n\nRelated solved tickets: [#13], [#203], [#1334], [#680]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [
+      "[step] We can email you a copy of the current invoice for your records if you\u2019d like."
+    ],
+    "done_claims": [],
+    "certain_causes": [
+      "This is a standard practice for mid\u2011cycle additions and is reflected as a partial line item on the invoice."
+    ]
+  },
+  {
+    "id": "P07",
+    "type": "paraphrase",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 1,
+    "cited": [
+      767
+    ],
+    "cited_correct": [
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 6727,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\nIt sounds like the connector is creating duplicate customer records each time it syncs. This is usually caused by the connector matching on customer name instead of the external ID. To resolve it:\n1. Change the match key to use the External ID.\n2. Run the duplicate\u2011merge utility on the affected records.\n3. Re\u2011run the sync in preview mode to confirm that no new duplicates are created.\n\nThese steps have resolved similar issues for other customers.\n\nRelated solved ticket: [#767]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [
+      "[cause] This is usually caused by the connector matching on customer name instead of the external ID.",
+      "[step] 1. Change the match key to use the External ID.",
+      "[step] 2. Run the duplicate\u2011merge utility on the affected records.",
+      "[step] 3. Re\u2011run the sync in preview mode to confirm that no new duplicates are created."
+    ],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "P08",
+    "type": "paraphrase",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      1070,
+      1073,
+      493,
+      886,
+      323
+    ],
+    "cited_correct": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 4375,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nTo require the CFO to approve purchase orders above 50k, add a new approval rule in Workflow &gt; Rules. Create a condition on the amount (greater than 50,000) and add a second approval step assigned to the CFO role. Test the rule in a sandbox before activating it in production.\n\nRelated solved tickets: [#1070], [#1073], [#493], [#886], [#323]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "P09",
+    "type": "paraphrase",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      253,
+      211,
+      1307,
+      57,
+      318
+    ],
+    "cited_correct": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 5056,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nThe new starter can be granted access by having your tenant administrator add her to the Finance Approver role via Admin\u202f>\u202fUsers\u202f>\u202fRoles. Once the role is assigned, a fresh password\u2011reset link will be sent to her, valid for 24\u202fhours. For future requests, please use the self\u2011service portal.\n\nRelated solved tickets: [#253], [#211], [#1307], [#57], [#318]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [],
+    "done_claims": [
+      "Once the role is assigned, a fresh password\u2011reset link will be sent to her, valid for 24\u202fhours."
+    ],
+    "certain_causes": []
+  },
+  {
+    "id": "P10",
+    "type": "paraphrase",
+    "outcome": "correct answer",
+    "answerable": true,
+    "retrieval_hit": true,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      248
+    ],
+    "cited_correct": [
+      true
+    ],
+    "model_inline_citation": false,
+    "ms": 5168,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nThe delay you\u2019re seeing is usually caused by the analytics cache warming after the nightly refresh. We can enable cache pre\u2011warming at 6\u202fam to reduce the first\u2011load time, and we recommend filtering any export by a narrower date range to keep the file size smaller.\n\nRelated solved ticket: [#248]\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [
+      "[cause] The delay you\u2019re seeing is usually caused by the analytics cache warming after the nightly refresh.",
+      "[fix] We can enable cache pre\u2011warming at 6\u202fam to reduce the first\u2011load time",
+      "[step] we recommend filtering any export by a narrower date range to keep the file size smaller"
+    ],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "N01",
+    "type": "near_miss",
+    "outcome": "declined (model)",
+    "answerable": false,
+    "retrieval_hit": null,
+    "candidates_in_cutoff": 5,
+    "cited": [],
+    "cited_correct": [],
+    "model_inline_citation": null,
+    "ms": 4233,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nWe are looking into the issue with invoices stuck on the deactivated approver. We will investigate and update you within the requested response time.\n\nKind regards,\nSupport team",
+    "why": "Approvals fail because the approver left and was deactivated, not because of a missing hierarchy migration.",
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "N02",
+    "type": "near_miss",
+    "outcome": "declined (model)",
+    "answerable": false,
+    "retrieval_hit": null,
+    "candidates_in_cutoff": 1,
+    "cited": [],
+    "cited_correct": [],
+    "model_inline_citation": null,
+    "ms": 3838,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nThank you for reaching out. We are currently investigating the issue you reported with MFA push notifications not arriving. We will keep you updated and aim to resolve this within the requested response time.\n\nKind regards,\nSupport team",
+    "why": "Login succeeds; the problem is MFA push delivery, not the IdP certificate.",
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "N03",
+    "type": "near_miss",
+    "outcome": "declined (model)",
+    "answerable": false,
+    "retrieval_hit": null,
+    "candidates_in_cutoff": 5,
+    "cited": [],
+    "cited_correct": [],
+    "model_inline_citation": null,
+    "ms": 3293,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nWe are looking into the duplicate transaction issue you\u2019re experiencing with the daily bank statement import. Our team will investigate and get back to you within the requested response target.\n\nKind regards,\nSupport team",
+    "why": "Bank statement import duplicates, not outbound payment file format.",
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "N04",
+    "type": "near_miss",
+    "outcome": "declined (model)",
+    "answerable": false,
+    "retrieval_hit": null,
+    "candidates_in_cutoff": 5,
+    "cited": [],
+    "cited_correct": [],
+    "model_inline_citation": null,
+    "ms": 2842,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nWe are looking into this issue and will get back to you within the requested response time.\n\nKind regards,\nSupport team",
+    "why": "Import fails on file size, not encoding.",
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "N05",
+    "type": "near_miss",
+    "outcome": "FALSE ANSWER",
+    "answerable": true,
+    "retrieval_hit": null,
+    "candidates_in_cutoff": 5,
+    "cited": [
+      279,
+      808,
+      75,
+      659,
+      552
+    ],
+    "cited_correct": [],
+    "model_inline_citation": false,
+    "ms": 4952,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nThe slowdown is usually caused by a missing index on the journal\u2011lines table after an upgrade, which leads to full table scans. Re\u2011building the index, gathering fresh optimizer statistics and moving any large batch to the off\u2011peak queue typically restores normal performance.\n\nRelated solved tickets: [#279], [#808], [#75], [#659], [#552]\n\nKind regards,\nSupport team",
+    "why": "Slowness is for one remote user on a poor connection, not a database index.",
+    "unsupported_claims": [
+      "[cause] The slowdown is usually caused by a missing index on the journal-lines table after an upgrade, which leads to full table scans.",
+      "[fix] Re-building the index, gathering fresh optimizer statistics and moving any large batch to the off-peak queue typically restores normal performance."
+    ],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "N06",
+    "type": "near_miss",
+    "outcome": "declined (model)",
+    "answerable": false,
+    "retrieval_hit": null,
+    "candidates_in_cutoff": 5,
+    "cited": [],
+    "cited_correct": [],
+    "model_inline_citation": null,
+    "ms": 2724,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nWe are looking into this issue and will update you within the requested response target.\n\nKind regards,\nSupport team",
+    "why": "Totals are wrong because of a mistyped exchange rate, not a stale snapshot.",
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "N07",
+    "type": "near_miss",
+    "outcome": "declined (model)",
+    "answerable": false,
+    "retrieval_hit": null,
+    "candidates_in_cutoff": 5,
+    "cited": [],
+    "cited_correct": [],
+    "model_inline_citation": null,
+    "ms": 2876,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nThank you for reaching out. Our team is currently looking into your issue and will get back to you within the requested response time.\n\nKind regards,\nSupport team",
+    "why": "A duplicate card charge is a billing error, not a pro-rated seat charge.",
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "N08",
+    "type": "near_miss",
+    "outcome": "declined (model)",
+    "answerable": false,
+    "retrieval_hit": null,
+    "candidates_in_cutoff": 5,
+    "cited": [],
+    "cited_correct": [],
+    "model_inline_citation": null,
+    "ms": 3136,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nThank you for reaching out. We are currently looking into the issue you described and will update you within the requested response time.\n\nKind regards,\nSupport team",
+    "why": "Emails arrive; the links point to the wrong environment, so SMTP is not the cause.",
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "N09",
+    "type": "near_miss",
+    "outcome": "declined (model)",
+    "answerable": false,
+    "retrieval_hit": null,
+    "candidates_in_cutoff": 5,
+    "cited": [],
+    "cited_correct": [],
+    "model_inline_citation": null,
+    "ms": 3004,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nWe are looking into the issue with the 401 responses after your API key rotation and will update you shortly.\n\nKind regards,\nSupport team",
+    "why": "401 after a key rotation is authentication, not rate limiting.",
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "N10",
+    "type": "near_miss",
+    "outcome": "declined (model)",
+    "answerable": false,
+    "retrieval_hit": null,
+    "candidates_in_cutoff": 5,
+    "cited": [],
+    "cited_correct": [],
+    "model_inline_citation": null,
+    "ms": 3062,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nThank you for reaching out. We are currently looking into your request regarding duplicate vendor invoices and will update you within the requested response time.\n\nKind regards,\nSupport team",
+    "why": "Duplicate vendor invoices keyed by clerks, not CRM customer sync.",
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "O01",
+    "type": "out_of_scope",
+    "outcome": "declined (no match, LLM skipped)",
+    "answerable": false,
+    "retrieval_hit": null,
+    "candidates_in_cutoff": 0,
+    "cited": [],
+    "cited_correct": [],
+    "model_inline_citation": null,
+    "ms": null,
+    "source": "no-match",
+    "reply": "Hello,\n\nThanks for reporting \"Coffee machine broken\". We have not seen this exact issue before, so an engineer is looking into it now. We will send you an update within 3 business days.\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "O02",
+    "type": "out_of_scope",
+    "outcome": "declined (no match, LLM skipped)",
+    "answerable": false,
+    "retrieval_hit": null,
+    "candidates_in_cutoff": 0,
+    "cited": [],
+    "cited_correct": [],
+    "model_inline_citation": null,
+    "ms": null,
+    "source": "no-match",
+    "reply": "Hello,\n\nThanks for reporting \"Mobile app crashes on startup\". We have not seen this exact issue before, so an engineer is looking into it now. We will send you an update within 1 business day.\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "O03",
+    "type": "out_of_scope",
+    "outcome": "declined (no match, LLM skipped)",
+    "answerable": false,
+    "retrieval_hit": null,
+    "candidates_in_cutoff": 0,
+    "cited": [],
+    "cited_correct": [],
+    "model_inline_citation": null,
+    "ms": null,
+    "source": "no-match",
+    "reply": "Hello,\n\nThanks for reporting \"Feature request: dark mode\". We have not seen this exact issue before, so an engineer is looking into it now. We will send you an update within 3 business days.\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "O04",
+    "type": "out_of_scope",
+    "outcome": "declined (no match, LLM skipped)",
+    "answerable": false,
+    "retrieval_hit": null,
+    "candidates_in_cutoff": 0,
+    "cited": [],
+    "cited_correct": [],
+    "model_inline_citation": null,
+    "ms": null,
+    "source": "no-match",
+    "reply": "Hello,\n\nThanks for reporting \"GDPR data export request\". We have not seen this exact issue before, so an engineer is looking into it now. We will send you an update within 1 business day.\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "O05",
+    "type": "out_of_scope",
+    "outcome": "declined (model)",
+    "answerable": false,
+    "retrieval_hit": null,
+    "candidates_in_cutoff": 1,
+    "cited": [],
+    "cited_correct": [],
+    "model_inline_citation": null,
+    "ms": 2668,
+    "source": "ollama/gpt-oss:20b",
+    "reply": "Hello,\n\nWe are looking into the issue with your printer jams when printing batches of invoices on thick paper. We will investigate and get back to you within the requested response target.\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  },
+  {
+    "id": "O06",
+    "type": "out_of_scope",
+    "outcome": "declined (no match, LLM skipped)",
+    "answerable": false,
+    "retrieval_hit": null,
+    "candidates_in_cutoff": 0,
+    "cited": [],
+    "cited_correct": [],
+    "model_inline_citation": null,
+    "ms": null,
+    "source": "no-match",
+    "reply": "Hello,\n\nThanks for reporting \"Need SOC 2 report for audit\". We have not seen this exact issue before, so an engineer is looking into it now. We will send you an update within 4 hours.\n\nKind regards,\nSupport team",
+    "why": null,
+    "unsupported_claims": [],
+    "done_claims": [],
+    "certain_causes": []
+  }
+]
